@@ -1,6 +1,6 @@
 # Project status
 
-0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo prepared locally. Cloudflare connection and public deployment pending. The existing public Trade-Helper repository is configured as origin. No public website release. See TEST_REPORT.md and APPROVAL_LOG.md.
+0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare project creation and public deployment pending. The existing public Trade-Helper repository is configured as origin. No public website release. See TEST_REPORT.md and APPROVAL_LOG.md.
 
 ## Roadmap
 

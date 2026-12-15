@@ -21,3 +21,5 @@ Browser, market data, production, performance and comprehensive security testing
 ## v0.1.0 preview preparation
 
 Production and demo builds passed locally. Six unit and five Chromium tests passed, including the explicit simulated-data notice on narrow and full-screen views and no external requests in the demo test. npm audit reported zero vulnerabilities.
+
+[Hosted preview verification](https://github.com/mohammedfarhan2209-jpg/Trade-Helper/actions/runs/49677069189) passed on b979815, including both builds, Chromium tests and the dependency audit.
