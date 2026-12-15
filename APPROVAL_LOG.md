@@ -7,3 +7,5 @@ No authorization for remote accounts, repository creation on GitHub, pushes, pro
 ## GitHub connection
 
 User approved connecting GitHub only. Authentication pending. Repository creation, remote pushes and deployment remain separate decisions.
+
+GitHub account authentication verified. The existing Trade-Helper repository is public and empty. No remote configured locally. Visibility and use of this repository await approval.
