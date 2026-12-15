@@ -13,3 +13,7 @@ GitHub account authentication verified. The existing Trade-Helper repository is 
 The user chose B. Keep Trade-Helper public and use it as origin. The first push requires separate approval.
 
 User approved the first public push of six commits through ad951bf to main. Verified on GitHub. No further pushes or deployments approved.
+
+## Phase 2
+
+User approved local dashboard development and tests. Only simulated development charts are enabled. Provider selection, a second push, public preview, hosting and Phase 3 remain separate decisions.

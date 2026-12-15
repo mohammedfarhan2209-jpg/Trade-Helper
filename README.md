@@ -1,6 +1,12 @@
 # Trade Helper
 
-A browser-based market analysis project. The local foundation shows data availability and includes a provider-independent list of 50 crypto assets, two spot metals and two forex pairs. No charts or feeds are active yet.
+A browser-based market analysis project. Explore a development dashboard for 50 crypto assets, two metals and two currency pairs. All prices and candles are simulated locally in development. The production build shows an unavailable state until a provider is approved.
+
+![Desktop with simulated BTC/USDT candles](docs/desktop.png)
+
+[Phone layout with simulated data](docs/phone.png)
+
+Press `/` to find an instrument. Use the star to change the session watchlist. Scroll to zoom, drag to pan and use Reset view to return to the latest bar. All chart timestamps use UTC.
 
 ## Local setup
 
@@ -10,11 +16,13 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and visit the local URL
 
 Run `npm run check` for ESLint, Vitest, strict TypeScript and a Vite production build. Run `npm audit` to check known dependency advisories. Static output goes to apps/web/dist.
 
+Install the test browser with `npx playwright install --only-shell chromium`, then run `npm run test:browser` for the development and production smoke tests. Use ports 5173 and 4174 locally.
+
 ## Project guide
 
-- [Architecture](ARCHITECTURE.md) covers the frontend, Worker and planned chart engine.
+- [Architecture](ARCHITECTURE.md) covers the frontend, Worker and chart engine.
 - [Status](PROJECT_STATUS.md) tracks milestones and [limitations](KNOWN_LIMITATIONS.md).
-- [Deployment](DEPLOYMENT.md) describes release approvals. Screenshots and the public URL will follow a verified interface and release.
+- [Deployment](DEPLOYMENT.md) describes release approvals. No public URL has been issued.
 - [Provider review](API_PROVIDERS.md) records data restrictions.
 
 Trade Helper provides analysis tools only. It does not execute trades, guarantee returns or provide personalized investment recommendations.

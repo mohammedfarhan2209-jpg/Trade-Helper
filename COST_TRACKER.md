@@ -5,3 +5,5 @@ Recurring project budget and external spend so far are ₹0. The local foundatio
 Before each release check current pricing, account spending controls, included GitHub Actions usage, Pages builds, Workers CPU and request limits, KV reads and writes, and provider licensing. Stop optional refreshes before quota exhaustion. Never enable paid overages.
 
 First public push used a standard GitHub-hosted Ubuntu runner for a 14-second job. Expected charge ₹0. No deployment.
+
+Phase 2 used local npm packages and local browser tests. No external infrastructure or data fees incurred.
