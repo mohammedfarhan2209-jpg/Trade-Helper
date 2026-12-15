@@ -29,3 +29,5 @@ User approved the preview GitHub push. Three commits through b979815 verified on
 First public Cloudflare Pages deployment approved for the labelled v0.1.0 preview from b979815. User controls deployment on their laptop. Public URL and automatic deployment settings await verification.
 
 First public simulated preview deployed by the user. Automatic publishing settings await confirmation. No subsequent push or release tag authorized.
+
+User approved automatic deployment for approved and tested updates. The update approval covers publication after successful checks. GitHub denied ruleset creation (HTTP 403). Remote settings remain unverified. No new publication.

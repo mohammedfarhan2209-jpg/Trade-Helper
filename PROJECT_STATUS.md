@@ -1,6 +1,6 @@
 # Project status
 
-0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare Pages preview deployed from b979815. The existing public Trade-Helper repository is configured as origin. [Public v0.1.0 simulated preview](https://trade-helper.pages.dev/). Confirm branch controls before another push. See TEST_REPORT.md and APPROVAL_LOG.md.
+0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare Pages preview deployed from b979815. The existing public Trade-Helper repository is configured as origin. [Public v0.1.0 simulated preview](https://trade-helper.pages.dev/). Automatic deployment of approved and tested updates authorized. GitHub branch protection and Cloudflare branch controls require owner confirmation before another push. See TEST_REPORT.md and APPROVAL_LOG.md.
 
 ## Roadmap
 
