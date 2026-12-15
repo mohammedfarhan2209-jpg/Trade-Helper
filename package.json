@@ -12,7 +12,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "check": "npm run lint && npm test && npm run build",
-    "test:browser": "npm run build && playwright test"
+    "test:browser": "npm run build && npm run build:demo && playwright test",
+    "build:demo": "vite build apps/web --mode demo --outDir dist-demo"
   },
   "dependencies": {
     "hono": "^5.0.3",

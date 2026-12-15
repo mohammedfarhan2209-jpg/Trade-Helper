@@ -6,4 +6,4 @@ The initial push and CI checks succeeded on ad951bf. Before v0.1.0 review data r
 
 Verify HTTPS in a fresh session, record URL, commit and deployment ID, and retain the previous stable version. Obtain approval before rollback, tags or release publication.
 
-Phase 2 production output intentionally lacks prices. Revisit v0.1.0 scope before hosting. A public simulated preview requires explicit approval and a dedicated preview build.
+For a separately approved simulated v0.1.0 preview, build with `npm run build:demo` and serve only apps/web/dist-demo. Keep the ordinary production output separate. No third-party feeds or credentials are needed for the preview.

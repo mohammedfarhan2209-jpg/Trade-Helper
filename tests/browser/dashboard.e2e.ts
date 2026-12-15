@@ -90,3 +90,23 @@ test('production has no simulated quotes or candles', async ({ page }) => {
   await expect(page.locator('.price, .ohlc, .spark, canvas')).toHaveCount(0)
   await expect(page.locator('.badge')).toHaveText('No feed')
 })
+
+test('standalone preview identifies simulated prices in all views', async ({ page }) => {
+  const outside: string[] = []
+  page.on('request', req => {
+    if (new URL(req.url()).origin !== 'http://127.0.0.1:4175') outside.push(req.url())
+  })
+  await page.goto('http://127.0.0.1:4175')
+  await expect(page.getByRole('note')).toContainText('All prices are simulated')
+  await expect(page.locator('.ohlc')).toBeVisible()
+  await page.getByTitle('Full screen', { exact: true }).click()
+  await expect(page.getByRole('note')).toBeVisible()
+  await expect(page.locator('.quote .badge')).toHaveText('Simulated data')
+  await page.getByTitle('Exit full screen').click()
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.locator('nav').getByText('Watchlist').click()
+  await expect(page.getByRole('note')).toBeVisible()
+  await page.getByRole('button', { name: 'ETH/USDT' }).click()
+  await expect(page.locator('.instrument')).toContainText('Ethereum')
+  expect(outside).toEqual([])
+})

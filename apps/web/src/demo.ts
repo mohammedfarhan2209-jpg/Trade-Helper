@@ -1,4 +1,4 @@
-// Deterministic development fixtures. The production entry never imports this module.
+// Static fixtures for development and explicit demo mode only.
 import type { Bar, Frame, Market, Snapshot } from './markets'
 const prices: Record<string, number> = {
   BTC: 67432.18,

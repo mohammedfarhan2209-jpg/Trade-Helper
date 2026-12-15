@@ -28,6 +28,10 @@ import {
 } from './markets'
 import './style.css'
 
+const preview = import.meta.env.MODE === 'demo'
+const showSamples = import.meta.env.DEV || preview
+if (preview) document.title = 'Trade Helper · v0.1.0 preview · Simulated data'
+
 type Demo = typeof import('./demo')
 const cache = new Map<string, Record<Frame, Snapshot>>()
 const summaries = new Map<string, Pick<Snapshot, 'day' | 'spark'>>()
@@ -181,7 +185,7 @@ function App() {
   const [failed, fail] = useState(false)
   const app = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (import.meta.env.DEV) import('./demo').then(setDemo).catch(() => fail(true))
+    if (showSamples) import('./demo').then(setDemo).catch(() => fail(true))
     function key(e: KeyboardEvent) {
       if (document.querySelector('dialog') || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === '/') {
@@ -222,7 +226,7 @@ function App() {
   const saved = watch.includes(market.base)
   const fmt = formatter(day?.close ?? 10)
   const positive = day && change(day) >= 0
-  const status = import.meta.env.DEV ? 'Simulated data' : 'No feed'
+  const status = showSamples ? 'Simulated data' : 'No feed'
   return (
     <div
       ref={app}
@@ -253,6 +257,11 @@ function App() {
           <PanelRight />
         </button>
       </header>
+      {preview && (
+        <div className="preview-notice" role="note">
+          v0.1.0 preview · All prices are simulated. No live feed or trading.
+        </div>
+      )}
       <main>
         <article>
           <div className="quote">
@@ -292,7 +301,7 @@ function App() {
             )}
             {full && <span className="badge">{status}</span>}
           </div>
-          {import.meta.env.DEV && !demo ? (
+          {showSamples && !demo ? (
             <div className="empty">
               {failed ? (
                 <button onClick={() => location.reload()}>Preview failed. Retry</button>

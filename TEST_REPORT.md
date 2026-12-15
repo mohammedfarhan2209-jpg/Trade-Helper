@@ -17,3 +17,7 @@ Browser, market data, production, performance and comprehensive security testing
 ## Phase 2 GitHub verification
 
 [Verify run 49669256609](https://github.com/mohammedfarhan2209-jpg/Trade-Helper/actions/runs/49669256609) passed on 8a9591e. Six unit tests and four Chromium tests passed. Lint, type checks and production build succeeded. npm audit reported zero vulnerabilities.
+
+## v0.1.0 preview preparation
+
+Production and demo builds passed locally. Six unit and five Chromium tests passed, including the explicit simulated-data notice on narrow and full-screen views and no external requests in the demo test. npm audit reported zero vulnerabilities.

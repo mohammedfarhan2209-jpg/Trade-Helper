@@ -10,3 +10,4 @@ coverage/
 *.key
 playwright-report/
 test-results/
+dist-demo/

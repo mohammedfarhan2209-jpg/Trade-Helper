@@ -16,7 +16,7 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and visit the local URL
 
 Run `npm run check` for ESLint, Vitest, strict TypeScript and a Vite production build. Run `npm audit` to check known dependency advisories. Static output goes to apps/web/dist.
 
-Install the test browser with `npx playwright install --only-shell chromium`, then run `npm run test:browser` for the development and production smoke tests. Use ports 5173 and 4174 locally.
+Install the test browser with `npx playwright install --only-shell chromium`, then run `npm run test:browser` for development, production and preview tests on ports 5173, 4174 and 4175. Run `npm run build:demo` for the labelled static preview in `apps/web/dist-demo`.
 
 ## Project guide
 
