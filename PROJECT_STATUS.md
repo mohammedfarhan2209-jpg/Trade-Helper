@@ -1,0 +1,15 @@
+# Project status
+
+0.0.1 local foundation verified. Phase 1 awaits separate GitHub access, repository creation, push and remote verification. No public release. See TEST_REPORT.md and APPROVAL_LOG.md.
+
+## Roadmap
+
+- Phase 2 dashboard and chart interface → v0.1.0
+- Phases 3–4 approved market feeds, intervals, EMAs and volume → v0.2.0
+- Phase 5 basic drawings → v0.3.0
+- Phase 6 removed. Keep later numbering for continuity.
+- Phases 7–8 calendar, countdowns, news, watchlist and preferences → v0.4.0
+- Phases 9–10 performance, security and regression testing → v0.5.0
+- Phase 11 production verification → v1.0.0
+
+Revised initial effort estimate is 132–232 engineering hours including Phase 1. Each phase and deployment requires a new approval.

@@ -1,0 +1,5 @@
+# Approval log
+
+The user said yes and authorized continuation with basic drawings only. Applied to the revised architecture, local Phase 1 foundation and proposed 50-asset list under a strict ₹0 project budget.
+
+No authorization for remote accounts, repository creation on GitHub, pushes, provider selection, credentials, data substitutions, provisioning, releases or Phase 2. Record each separate decision before acting.
