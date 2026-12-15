@@ -17,3 +17,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright test
