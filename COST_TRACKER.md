@@ -7,3 +7,5 @@ Before each release check current pricing, account spending controls, included G
 First public push used a standard GitHub-hosted Ubuntu runner for a 14-second job. Expected charge ₹0. No deployment.
 
 Phase 2 used local npm packages and local browser tests. No external infrastructure or data fees incurred.
+
+Phase 2 hosted verification used a standard public-repository Ubuntu runner for 38 seconds. Expected cost ₹0.

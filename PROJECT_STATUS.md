@@ -1,6 +1,6 @@
 # Project status
 
-0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 dashboard implemented locally. Awaiting push and milestone decisions. The existing public Trade-Helper repository is configured as origin. No public website release. See TEST_REPORT.md and APPROVAL_LOG.md.
+0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Awaiting v0.1.0 preview scope approval. The existing public Trade-Helper repository is configured as origin. No public website release. See TEST_REPORT.md and APPROVAL_LOG.md.
 
 ## Roadmap
 
