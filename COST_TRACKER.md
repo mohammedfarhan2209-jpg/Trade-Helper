@@ -11,3 +11,5 @@ Phase 2 used local npm packages and local browser tests. No external infrastruct
 Phase 2 hosted verification used a standard public-repository Ubuntu runner for 38 seconds. Expected cost ₹0.
 
 Preview build verification used 43 seconds on a standard public-repository Ubuntu runner. Expected charge ₹0.
+
+Initial static Pages preview deployed. Expected ₹0 on Free. Dashboard usage and billing unverified.

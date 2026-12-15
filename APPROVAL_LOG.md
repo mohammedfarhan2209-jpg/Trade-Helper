@@ -27,3 +27,5 @@ User authorized Cloudflare connection only. Account creation, provisioning, toke
 User approved the preview GitHub push. Three commits through b979815 verified on public main. No authorization for provisioning or deployment in this step.
 
 First public Cloudflare Pages deployment approved for the labelled v0.1.0 preview from b979815. User controls deployment on their laptop. Public URL and automatic deployment settings await verification.
+
+First public simulated preview deployed by the user. Automatic publishing settings await confirmation. No subsequent push or release tag authorized.

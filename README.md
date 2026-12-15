@@ -22,7 +22,7 @@ Install the test browser with `npx playwright install --only-shell chromium`, th
 
 - [Architecture](ARCHITECTURE.md) covers the frontend, Worker and chart engine.
 - [Status](PROJECT_STATUS.md) tracks milestones and [limitations](KNOWN_LIMITATIONS.md).
-- [Deployment](DEPLOYMENT.md) describes release approvals. No public URL has been issued.
+- [Deployment](DEPLOYMENT.md) describes release approvals. [Open the public simulated preview](https://trade-helper.pages.dev/).
 - [Provider review](API_PROVIDERS.md) records data restrictions.
 
 Trade Helper provides analysis tools only. It does not execute trades, guarantee returns or provide personalized investment recommendations.

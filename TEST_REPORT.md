@@ -23,3 +23,5 @@ Browser, market data, production, performance and comprehensive security testing
 Production and demo builds passed locally. Six unit and five Chromium tests passed, including the explicit simulated-data notice on narrow and full-screen views and no external requests in the demo test. npm audit reported zero vulnerabilities.
 
 [Hosted preview verification](https://github.com/mohammedfarhan2209-jpg/Trade-Helper/actions/runs/49677069189) passed on b979815, including both builds, Chromium tests and the dependency audit.
+
+Cloudflare Pages reported success for b979815. The project URL returned HTTP 200 via curl with system TLS validation. The HTML, scripts, styles and logo matched dist-demo byte for byte. Direct Chromium navigation in this workspace failed with ERR_CERT_AUTHORITY_INVALID. Fresh 1366px and 390px Chromium contexts using system-validated HTTPS asset fetches rendered the simulation notice, chart and ETH/USDT 4h selection correctly. User also reported successful access on their laptop.
