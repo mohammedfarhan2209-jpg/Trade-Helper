@@ -1,6 +1,6 @@
 # Project status
 
-0.0.1 local foundation verified. Phase 1 awaits a decision on the existing empty public repository, push approval and remote verification. No public release. See TEST_REPORT.md and APPROVAL_LOG.md.
+0.0.1 local foundation verified. Phase 1 awaits initial push approval and remote verification. The existing public Trade-Helper repository is configured as origin. No public release. See TEST_REPORT.md and APPROVAL_LOG.md.
 
 ## Roadmap
 
