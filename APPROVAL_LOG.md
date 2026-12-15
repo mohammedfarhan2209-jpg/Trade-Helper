@@ -21,3 +21,5 @@ User approved local dashboard development and tests. Only simulated development 
 The user approved five Phase 2 commits through 8a9591e on public main. Push and hosted verification completed. No release or deployment approved.
 
 User selected the recommended option A. Local v0.1.0 demo preparation only. No upload, tag, Cloudflare access, provisioning or public deployment authorized.
+
+User authorized Cloudflare connection only. Account creation, provisioning, token creation and deployment remain pending separate approval.
