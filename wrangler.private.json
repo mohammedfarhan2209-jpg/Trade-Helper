@@ -1,0 +1,19 @@
+{
+  "name": "trade-helper-private",
+  "main": "apps/worker/src/private.ts",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./apps/web/dist-private",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "ratelimits": [
+    {
+      "name": "LOGIN_LIMIT",
+      "namespace_id": "73152",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ]
+}

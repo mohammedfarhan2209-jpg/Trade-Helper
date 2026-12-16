@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "check": "npm run lint && npm test && npm run build",
     "test:browser": "npm run build && npm run build:demo && playwright test",
+    "build:private": "tsc --noEmit && vite build apps/web --mode private --outDir dist-private",
     "build:demo": "vite build apps/web --mode demo --outDir dist-demo"
   },
   "dependencies": {

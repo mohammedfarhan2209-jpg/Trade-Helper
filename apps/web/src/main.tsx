@@ -32,6 +32,9 @@ import {
 } from './markets'
 import './style.css'
 
+import { PrivateSession, SignOut } from './PrivateSession'
+const isPrivate = import.meta.env.MODE === 'private'
+if (isPrivate) document.title = 'Trade Helper · Private dashboard'
 const preview = import.meta.env.MODE === 'demo'
 if (preview) document.title = 'Trade Helper · v0.1.0 preview · Simulated data'
 
@@ -188,7 +191,7 @@ function App() {
   const [failed, fail] = useState(false)
   const app = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (showSamples) import('./demo').then(setDemo).catch(() => fail(true))
+    if (!isPrivate && showSamples) import('./demo').then(setDemo).catch(() => fail(true))
     function key(e: KeyboardEvent) {
       if (document.querySelector('dialog') || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === '/') {
@@ -273,6 +276,7 @@ function App() {
           {showSamples && <FlaskConical />}
           {status}
         </span>
+        {isPrivate && <SignOut />}
         <button
           className="sidebar"
           title="Toggle watchlist"
@@ -511,4 +515,12 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(
+  isPrivate ? (
+    <PrivateSession>
+      <App />
+    </PrivateSession>
+  ) : (
+    <App />
+  ),
+)
