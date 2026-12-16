@@ -1,8 +1,9 @@
+import { intervals, type Candle } from '../../../packages/market-data'
 import { cryptoAssets, metals, forex } from '../../../packages/instruments'
 
-export const frames = ['1m', '5m', '15m', '1h', '4h', '1D', '1W', '1M'] as const
+export const frames = intervals
 export type Frame = (typeof frames)[number]
-export type Bar = { time: number; open: number; high: number; low: number; close: number }
+export type Bar = Pick<Candle, 'time' | 'open' | 'high' | 'low' | 'close'>
 export type Snapshot = { bars: Bar[]; day: Bar; spark: number[] }
 
 const names =
