@@ -88,3 +88,7 @@ Both verify jobs, Pages preview, Pages production and post-merge verify passed. 
 ## Phase 7 · Local
 
 Lint, type checking, baseline, public and demo builds passed. 28 unit tests passed, with the optional direct Binance probe skipped. All 17 browser tests passed. npm audit reported zero vulnerabilities. Verified phone and desktop calendar layouts. Tested UTC rollover, DST, Monday weeks, missing observations, status overrides, calendar filters, release time transitions and preserving the chart. Recalculated the most recent four archived figures using the official BLS series and confirmed agreement. Future release polling used a controlled browser fixture.
+
+## Phase 8 · Local validation
+
+31 unit tests passed, one optional direct Binance probe skipped. All 18 Chromium tests passed, including persistence, reordering, clock settings, news failure and cached feed handling. Type checking, lint and builds passed. npm audit reported no vulnerabilities. The local Pages emulator returned no RSS items. Running the same bundled function with network access through Node returned 36 items from all three sources. Verify hosted feed access before production. TradingView market headlines and watchlist quote widgets were checked separately in Chromium.

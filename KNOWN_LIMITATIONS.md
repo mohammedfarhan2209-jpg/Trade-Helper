@@ -17,3 +17,7 @@ The embedded chart has its own controls. Trade Helper drawings and local indicat
 ## Calendar
 
 Current coverage is selected events through March 2027. Schedule revisions and non-BLS results require manual updates. No comprehensive speech feed or consensus forecasts. An unverified past event stays awaiting release until verified. No guarantee of availability, immediate publication or synchronization between devices. Countdown accuracy depends on the device clock.
+
+## Phase 8
+
+TradingView controls widget headlines, quote availability and percentage changes. Changes inside the embedded chart cannot be read back by the app. Use Settings for the opening interval. The custom EMA and drawing controls remain in the local editor. Only the separate official feed can be categorized and deduplicated by Trade Helper. It is not a comprehensive real-time breaking news service. US stock pricing remains delayed. Shared networks and browsers that restrict external content or local storage may limit features.

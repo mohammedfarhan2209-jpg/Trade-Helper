@@ -33,3 +33,7 @@ Public work branches from Phase 5, including Phase 3–4 history. Private dashbo
 Local calendar covers 48 selected entries including four published figures and 44 scheduled events at review. The static schedule requires periodic review. Other pending work includes additional result coverage, news, saved watchlists, preferences, performance, security, regression testing and handover. Current public scope assumes TradingView remains embedded and the separate local drawing editor stays separate.
 
 Remaining work estimate from the start of Phase 7 is 45–75 engineering hours, including 10–16 for the calendar, 15–25 for Phase 8, 15–25 for Phases 9–10 and 5–9 for Phase 11. Timing depends on free provider availability and approvals.
+
+## Phase 8 · Watchlist, news and preferences
+
+The branch includes the Phase 7 calendar. Phase 8 adds saved favorites, market quotes, official releases, instrument news, light mode, chart defaults and privacy information. Release candidate for the combined v0.4.0 milestone. The v0.2.0 deployment at 18df898 remains the rollback target.

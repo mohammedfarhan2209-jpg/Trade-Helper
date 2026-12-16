@@ -33,3 +33,7 @@ Expected ₹0 with existing Pages Free, public GitHub checks, free TradingView w
 ## Phase 7
 
 Expected incremental cost ₹0. Existing static hosting and keyless BLS v1. No new accounts, services, payments or quota increases.
+
+## Phase 8
+
+Expected ₹0 on existing free services. Only /api/news is routed to Pages Functions. Invocations count against shared Workers Free usage, even when upstream feed responses are cached. No new account, subscription or credential. Account-wide remaining allowance has not been independently verified. If exhausted, news can be unavailable while the static chart page remains accessible.

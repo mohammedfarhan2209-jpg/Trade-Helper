@@ -27,3 +27,7 @@ The public Vite entry uses React for navigation and Gold API quotes. One officia
 ## Phase 7
 
 Calendar state lives in a separate React component so one-second ticks preserve the chart. Timed events use UTC milliseconds and IANA time zones. Date-only entries use the issuing institution's local date. The event list uses a Monday-based week. The browser only polls BLS after release. The remaining schedule is a versioned snapshot. High estimated impact covers monetary policy decisions and minutes, GDP, US payrolls, unemployment, inflation and retail sales. Medium covers secondary national releases including housing and job openings. Low covers regional labor releases. Ratings are editorial estimates.
+
+## Phase 8
+
+The Pages Function at /api/news returns a common JSON response. Each edge cache miss may request three RSS feeds in parallel. Cache lifetime is ten minutes for a usable response or two minutes when all feeds fail. The News panel checks every ten minutes while visible and reuses results in memory. Source outages are labeled. Filtering and sorting happen in the browser. The TradingView frames remain isolated from app data processing. Preferences use a separate versioned local storage key and preserve the local editor's storage.

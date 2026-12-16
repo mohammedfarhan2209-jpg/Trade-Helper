@@ -57,3 +57,7 @@ Owner authorized the push of e1bdcf5, PR, checked merge and automatic publicatio
 ## Phase 7 · 2026-12-16
 
 Owner confirmed the production dashboard works and requested continued development. Approved official public sources from BLS, BEA, Census, Federal Reserve, ECB, Bank of England and Bank of Japan within permitted reuse. Separate approval is required for pushing and publishing this update.
+
+## Phase 8
+
+Owner authorized development and use of permitted free news sources, one cached Cloudflare Pages Function and official TradingView news and watchlist widgets. The implementation omits Bank of England RSS pending permission review. Branch publication and production changes require separate authorization.

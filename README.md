@@ -54,3 +54,13 @@ Select the pencil on a chart to open [the nine basic tools](DRAWING_TOOLS.md). D
 In the public build, use the calendar in the header. Countdown times use the device clock. India Standard Time is the default. Choose a date range, country or region, currency, estimated impact or time zone. Upcoming includes the last 24 hours so a just-ended timer stays visible. All dates includes previous releases. Escape or the close button returns to the same chart.
 
 The reviewed schedule covers selected dates from December 2026 through March 2027. Always check the original source before relying on a time. N/A means a value is unavailable. Estimated impact reflects the event type and cannot predict price movements.
+
+## Public dashboard · Phase 8
+
+Star a chart or open Watchlist to add any of the 44 markets. Use the arrows to reorder favorites and open a saved chart by selecting its name. Prices & changes loads one TradingView quotes table for saved charts. Scroll sideways on narrow screens. Gold and silver show spot quotes only.
+
+News opens with TradingView stories for the selected chart. Official lists dated releases prioritized by estimated relevance. Today follows the saved time zone, Breaking covers the past hour, and Upcoming links to confirmed release times. These tabs use different sources and the coverage is selective.
+
+Settings saves appearance, the calendar and news time zone, and the chart opening interval. The chart itself uses UTC. Saved symbols and preferences belong to this browser and website address. A preview and the main site have separate storage.
+
+To serve the news endpoint locally, build with npm run build:public and use Cloudflare Pages development tooling from the repository root with apps/web/dist-public as the static directory. Static Vite preview alone cannot serve the function.

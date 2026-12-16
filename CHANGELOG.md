@@ -35,3 +35,7 @@ Published the 44-instrument public dashboard at the original URL. Includes indic
 ## Unreleased · Phase 7
 
 Added a filterable calendar with a dashboard countdown, five time zones, links to official sources, impact estimates and selected US release figures.
+
+## Phase 8 · v0.4.0 candidate
+
+Add a reorderable watchlist, quote table, selected market headlines, official RSS updates, local preferences, light theme and phone navigation. Share the calendar time zone with news.
