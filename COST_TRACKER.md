@@ -25,3 +25,5 @@ Approved local markets mode uses public endpoints without credentials. No new se
 Phase 4 calculations and settings run locally. Binance history now requests up to 1,000 candles per load. No new services, paid plans or credentials. Expected incremental charge ₹0.
 
 Phase 5 uses the existing chart library and browser SVG, pointer events and local storage. No new dependency, provider, account or hosting service. Expected additional cost ₹0.
+
+Private dashboard development used local Wrangler and ephemeral test inputs. No hosted resources or paid subscriptions created. Expected development charge ₹0. Workers Free allows 100,000 Worker invocations per account per day and 10 ms CPU per invocation. Budget for authenticated assets and roughly 1,440 scheduled checks per continuously visible tab per day plus loads, visibility changes and login attempts. Hosted billing, quota headroom and rate limiter availability require verification before deployment.

@@ -45,3 +45,5 @@ Owner approved Phase 4 and the combined Phase 3 and 4 push to feat/market-data a
 The owner approved local Phase 5 basic drawings. The previous push approval covered Phases 3 and 4 only. No remote publication or change to main is included in Phase 5 development.
 
 Owner approved pushing the three tested Phase 5 commits to feat/basic-drawings for backup and checks. An automatic simulated Cloudflare preview may follow. Main and production remain unchanged.
+
+Owner approved local development and testing of a password-protected private live dashboard before Phase 7. Only disposable test credentials were used. Remote push, Worker provisioning, deployment and real secret configuration remain outside this approval.

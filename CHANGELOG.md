@@ -23,3 +23,7 @@ Added close-based EMA overlays with six presets, custom periods, configurable co
 ## Unreleased · Phase 5
 
 Added nine basic chart tools, style and object controls, candle snapping, favorites, undo and redo, and instrument-specific autosave. The advanced toolkit remains excluded.
+
+## Unreleased · Private dashboard
+
+Added a separate live dashboard build, HTTPS login, authenticated static assets, eight-hour sessions, session checks and multi-tab sign-out. The public preview remains simulated.

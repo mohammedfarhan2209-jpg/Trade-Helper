@@ -19,3 +19,5 @@ Phase 3 research found a quote-only route for both metals and a local venue-spec
 Phase 4 adds EMAs and traded volume to all eight intervals when history permits. The v0.2.0 live publication remains pending exchange display clearance and release approval. A simulated indicator preview is an alternative for separate review. No public release is part of the feature branch push.
 
 Phases 3 and 4 were verified on the remote feat/market-data branch at 18a13d2. Phase 5 basic drawings are implemented and tested locally on feat/basic-drawings. Production remains the v0.1.0 simulation. No release tag was created.
+
+Private live dashboard development is complete locally on feat/private-dashboard. Phase 7 is paused. The latest previously pushed feature is Phase 5 at 787bd56. No private HTTPS address exists yet. Next actions require separate authorization for remote changes, a Workers Free deployment and the owner's secure entry of the dashboard secret. Verify the hosted login and asset protection before use. See PRIVATE_DASHBOARD.md.

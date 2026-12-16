@@ -10,7 +10,7 @@ Press `/` to find an instrument. Use the star to change the session watchlist. S
 
 ## Local setup
 
-Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and visit the local URL printed by Vite. No API configuration or credentials are needed. The web app runs independently of the Worker.
+Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and visit the local URL printed by Vite. No API configuration or credentials are needed. Default development runs independently of the Worker. The [private dashboard](PRIVATE_DASHBOARD.md) requires its dedicated Worker.
 
 For the approved local crypto integration, run `npm run dev:binance` from a permitted region. Open the loopback address Vite prints. Your browser connects directly to Binance for recent candles and quotes. No account or API key is needed. Unsupported markets remain unavailable. The live mode is excluded from static builds.
 

@@ -19,3 +19,7 @@ The markets development mode adds two staggered Gold API quote requests every 30
 ## Drawing layer
 
 A series primitive schedules one projection per animation frame when chart scales change. An SVG overlay uses price scale coordinates and fractional UTC candle positions, including calendar months. Pointer capture drives drag edits. Each completed gesture records a single undo snapshot. The versioned local storage key includes data mode and instrument. Parse failures leave invalid drawing records untouched and edits in memory. Toolbar preferences use a separate local key.
+
+## Private dashboard development
+
+The private Vite build uses the live adapters and excludes the demo module. It is paired with a dedicated Worker and a Worker-first static asset binding in wrangler.private.json. Signing out unmounts the chart and watchlist to release market connections. Provider requests travel directly from the owner’s browser. Private dashboard access does not change provider licensing or regional availability.
