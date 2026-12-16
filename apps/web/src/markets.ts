@@ -3,7 +3,7 @@ import { cryptoAssets, metals, forex } from '../../../packages/instruments'
 
 export const frames = intervals
 export type Frame = (typeof frames)[number]
-export type Bar = Pick<Candle, 'time' | 'open' | 'high' | 'low' | 'close'>
+export type Bar = Pick<Candle, 'time' | 'open' | 'high' | 'low' | 'close' | 'volume'>
 export type Snapshot = { bars: Bar[]; day: Bar; spark: number[] }
 
 const names =

@@ -29,7 +29,7 @@ it.runIf(process.env.BINANCE_PROBE === '1')(
       for (let i = 0; i < 2; i++) {
         const start = states.length
         await vi.waitFor(() => expect(states.at(-1)?.status).toBe('Live'), { timeout: 18000 })
-        expect(states.slice(start).some((s) => s.status === 'Historical' && s.bars.length === 125)).toBe(
+        expect(states.slice(start).some((s) => s.status === 'Historical' && s.bars.length === 1000)).toBe(
           true,
         )
         session.pause()

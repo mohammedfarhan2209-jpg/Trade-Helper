@@ -30,7 +30,7 @@ export function binanceSpot(asset: (typeof cryptoAssets)[number], frame: Interva
     nextOpen,
     async history(signal) {
       const response = await fetch(
-        `https://data-api.binance.vision/api/v3/klines?symbol=${pair}&interval=${interval}&limit=125`,
+        `https://data-api.binance.vision/api/v3/klines?symbol=${pair}&interval=${interval}&limit=1000`,
         { signal, credentials: 'omit', cache: 'no-store' },
       )
       if (response.status >= 400 && response.status < 500)
