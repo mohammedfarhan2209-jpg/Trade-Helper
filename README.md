@@ -1,6 +1,6 @@
 # Trade Helper
 
-A browser-based market analysis project. Explore a development dashboard for 50 crypto assets, two metals and two currency pairs. Default development and the public preview use simulated prices. A separate local mode provides Binance Spot crypto charts. The production build keeps feeds disabled pending display clearance.
+A browser-based market analysis project. Explore a development dashboard for 50 crypto assets, two metals and two currency pairs. Default development and the public preview use simulated prices. Local markets mode includes Binance Spot crypto charts, Kraken currency charts and Gold API spot quotes. The production build keeps feeds disabled pending display clearance.
 
 ![Desktop with simulated BTC/USDT candles](docs/desktop.png)
 
@@ -14,11 +14,13 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and visit the local URL
 
 For the approved local crypto integration, run `npm run dev:binance` from a permitted region. Open the loopback address Vite prints. Your browser connects directly to Binance for recent candles and quotes. No account or API key is needed. Unsupported markets remain unavailable. The live mode is excluded from static builds.
 
+Run `npm run dev:markets` for the full local dashboard. The browser connects directly to the three providers without keys. Kraken reports venue-specific EUR/USD and GBP/USD trades. Quiet means there has been no fresh candle update for 15 seconds. Gold and silver show USD per troy ounce, the source timestamp and a 30-second refresh target. The dash in the watchlist means no 24-hour percentage was supplied. No metal candles are generated.
+
 ## Verification
 
 Run `npm run check` for ESLint, Vitest, strict TypeScript and a Vite production build. Run `npm audit` to check known dependency advisories. Static output goes to apps/web/dist.
 
-Install the test browser with `npx playwright install --only-shell chromium`, then run `npm run test:browser` for development, production and preview tests on ports 5173, 5177, 4174 and 4175. Run `npm run build:demo` for the labelled static preview in `apps/web/dist-demo`.
+Install the test browser with `npx playwright install --only-shell chromium`, then run `npm run test:browser` for development, production and preview tests on ports 5173, 5177, 5178, 4174 and 4175. Run `npm run build:demo` for the labelled static preview in `apps/web/dist-demo`.
 
 ## Project guide
 

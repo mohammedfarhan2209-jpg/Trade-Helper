@@ -11,6 +11,7 @@ export type Candle = {
 export type Tick = { candle: Candle; observedAt: number }
 export class FeedBlocked extends Error {}
 export type Feed = {
+  tradeDriven?: boolean
   source: string
   pair: string
   nextOpen: (time: number) => number
@@ -19,7 +20,8 @@ export type Feed = {
 }
 export type State = {
   bars: Candle[]
-  status: 'Connecting' | 'Historical' | 'Live' | 'Stale' | 'Disconnected' | 'Paused' | 'Unavailable'
+  status:
+    'Quiet' | 'Connecting' | 'Historical' | 'Live' | 'Stale' | 'Disconnected' | 'Paused' | 'Unavailable'
   updatedAt?: number
 }
 
@@ -84,7 +86,10 @@ export function startFeed(feed: Feed, publish: (state: State) => void) {
     }
     function deadline() {
       clearTimeout(timer)
-      timer = setTimeout(() => drop(state.bars.length ? 'Stale' : 'Unavailable'), 15000)
+      timer = setTimeout(() => {
+        if (feed.tradeDriven && ready) publishState('Quiet')
+        else drop(state.bars.length ? 'Stale' : 'Unavailable')
+      }, 15000)
     }
     function receive({ candle, observedAt }: Tick) {
       if (signal.aborted || !ready) return

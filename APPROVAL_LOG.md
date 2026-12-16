@@ -37,3 +37,5 @@ The owner requested verification and continuation. Local Phase 3 work is limited
 The owner approved local Binance testing and saved the required verify check, now confirmed on main. Public market data only. Provider selection, publication of prices and a new GitHub push remain pending.
 
 Owner approved Binance integration for Phase 3. Local development only. No account, credentials, public feed, new push, deployment or paid service.
+
+Owner approved Gold API spot-only prices for XAU/USD and XAG/USD and local Kraken EUR/USD and GBP/USD integration. No authorization for a new remote push, public release, credentials or paid data.

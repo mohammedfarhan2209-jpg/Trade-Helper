@@ -51,3 +51,9 @@ Fixed an ambiguous watchlist locator during testing. Final checks passed lint, t
 - Kraken accepted one WebSocket subscription for both pairs. The 85-second sample received 35 EUR/USD and two GBP/USD candle updates. The last EUR/USD reading for 05:57 and GBP/USD reading for 05:58 matched completed REST candles including volume and trade count. GBP/USD at 05:57 had zero trades in REST and no trade update. The stream and REST checks establish internal consistency only.
 - ECB daily reference XML parsed for 15 December. Pyth feed metadata matched the requested symbols. Neither was connected to the app. No substitute instruments, credentials or paid plans used.
 - Documentation only. No application changes or deployment. Existing browser and unit tests were not rerun for this review.
+
+## Local metals and forex integration
+
+Direct Chromium checks in a test profile using the workspace system trust roots confirmed Gold API XAU and XAG quotes in USD per troy ounce, a 30-second advance in the gold source timestamp, both Kraken tickers and live hourly candles for EUR/USD and GBP/USD. Checked GBP/USD one-minute, weekly and aggregated calendar-month history. A 390px viewport retained its width on the gold screen. Forcing the active Kraken socket closed triggered a disconnected state and a second successful history request.
+
+ESLint, strict TypeScript, both builds, 17 offline unit cases and eight Playwright cases passed. The opt-in Binance probe was skipped. Automated fixtures covered stale metal quotes, rejected malformed values, missing-day rejection, leap-month aggregation, reconnection to live updates and removal of the previous chart when switching to metals. npm audit found zero known vulnerabilities. No Binance, Kraken or Gold API endpoints appeared in either static JavaScript build. No public release.

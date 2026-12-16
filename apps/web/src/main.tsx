@@ -16,7 +16,8 @@ import {
   Clock3,
 } from 'lucide-react'
 import { subscribeQuotes, type Quote } from '../../../packages/market-data/binance'
-import { localSpot, showSamples } from './providers'
+import { watchMarkets, type Price } from '../../../packages/market-data/quotes'
+import { localMarkets, localSpot, showSamples } from './providers'
 import { useFeed } from './useFeed'
 import { Chart } from './Chart'
 import {
@@ -231,12 +232,26 @@ function App() {
   useEffect(() => {
     if (localSpot) return subscribeQuotes(tracked.split(','), setQuotes)
   }, [tracked])
+  const [prices, setPrices] = useState(new Map<string, Price>())
+  useEffect(() => {
+    if (localMarkets) return watchMarkets(setPrices)
+  }, [])
+  const metal = localMarkets && market.group === 'Metals'
+  const spot = metal ? prices.get(market.base) : undefined
   const ticker = quotes.get(market.base)
   const day = data?.day ?? ticker?.day
   const saved = watch.includes(market.base)
   const fmt = formatter(day?.close ?? 10)
   const positive = day && change(day) >= 0
-  const status = showSamples ? 'Simulated data' : (feed?.status ?? 'No feed')
+  const status = metal
+    ? !spot
+      ? 'Unavailable'
+      : spot.stale
+        ? 'Stale'
+        : 'Spot · 30s'
+    : showSamples
+      ? 'Simulated data'
+      : (feed?.status ?? 'No feed')
   return (
     <div
       ref={app}
@@ -312,9 +327,25 @@ function App() {
                 </div>
               </>
             )}
+            {spot && (
+              <div className="price">
+                {formatter(spot.price)(spot.price)}
+                <small>USD / troy oz</small>
+              </div>
+            )}
             {latest && !day && <div className="price">{formatter(latest.close)(latest.close)}</div>}
             {full && <span className="badge">{status}</span>}
           </div>
+          {metal && (
+            <div className="feed-info" role="status">
+              <span>
+                Gold API · {pair(market)} · {status}
+              </span>
+              {spot && (
+                <time>{new Date(spot.observedAt).toISOString().slice(0, 19).replace('T', ' ')} UTC</time>
+              )}
+            </div>
+          )}
           {feed && (
             <div className="feed-info" role="status">
               <span>
@@ -329,7 +360,14 @@ function App() {
               )}
             </div>
           )}
-          {showSamples && !demo ? (
+          {metal ? (
+            <section className="empty metal-panel">
+              <Coin m={market} />
+              <h2>{market.name} spot price</h2>
+              <p>Quotes refresh every 30 seconds. Historical candles are unavailable.</p>
+              {spot?.stale && <strong>Last known price · Check the timestamp above</strong>}
+            </section>
+          ) : showSamples && !demo ? (
             <div className="empty">
               {failed ? (
                 <button onClick={() => location.reload()}>Preview failed. Retry</button>
@@ -360,7 +398,8 @@ function App() {
         </article>
         <aside>
           <div className="heading">
-            Watchlist {localSpot && <small>Binance · UTC</small>} <small>{watch.length}</small>
+            Watchlist {localSpot && <small>{localMarkets ? 'UTC' : 'Binance · UTC'}</small>}{' '}
+            <small>{watch.length}</small>
             <button title="Edit watchlist" onClick={() => open('add')}>
               <Plus />
             </button>
@@ -379,8 +418,14 @@ function App() {
               if (!group.length) return null
               return (
                 <section key={g}>
-                  <h2>{g}</h2>
+                  <h2>
+                    {g}
+                    {localMarkets &&
+                      ' · ' +
+                        (g === 'Crypto' ? 'Binance' : g === 'Metals' ? 'Gold API · 30s' : 'Kraken')}
+                  </h2>
                   {group.map((m) => {
+                    const quote = prices.get(m.base)
                     const live = quotes.get(m.base)
                     const row = summary(demo, m) ?? (live && { day: live.day, spark: undefined })
                     const n = row ? change(row.day) : 0
@@ -396,7 +441,23 @@ function App() {
                           <Coin m={m} />
                           {m.base}
                         </span>
-                        {row ? (
+                        {quote ? (
+                          <>
+                            <span className="quote-time">
+                              {quote.stale
+                                ? 'Stale'
+                                : new Date(quote.observedAt).toISOString().slice(11, 19)}
+                            </span>
+                            <span>{formatter(quote.price)(quote.price)}</span>
+                            <span
+                              className={
+                                quote.percent === undefined ? '' : quote.percent >= 0 ? 'up' : 'down'
+                              }
+                            >
+                              {quote.percent === undefined ? '—' : pct(quote.percent)}
+                            </span>
+                          </>
+                        ) : row ? (
                           <>
                             <span className={n >= 0 ? 'up' : 'down'}>
                               {row.spark ? (

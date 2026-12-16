@@ -19,7 +19,7 @@ The dashboard now uses the same adapter as the probe in local Binance mode. Run 
 
 ## Phase 3 metals and currencies review, 16 December 2026
 
-No provider in this review has been selected. Test results describe access from the development environment. Access from a user's region and uninterrupted service cannot be inferred.
+The owner approved Gold API spot quotes and Kraken FX for local integration. Test results describe access from the development environment. Access from a user's region and uninterrupted service cannot be inferred.
 
 ### Gold API for XAU/USD and XAG/USD
 
@@ -27,13 +27,13 @@ The [FAQ](https://gold-api.com/faqs) identifies both prices as spot USD per troy
 
 The [documented API](https://gold-api.com/llms.txt) supports browser requests without credentials for current prices. The FAQ lists six quote requests per second and a 30-second refresh. Respect caching and the stricter anti-spam language in section 4. Stagger requests for the two symbols, wait at least 30 seconds per symbol, pause in hidden tabs and stop on throttling. That works out to at most four steady-state calls per minute per visible client. No documented WebSocket or specific country exclusion was identified. Expected quote cost ₹0.
 
-History and OHLC require a key and share ten free calls per hour. Hour and minute history grouping require a paid plan. One OHLC range summary does not provide a series of intraday candles. Recommend quotes only, with the chart marked unavailable. Do not build candles from sampled quotes.
+History and OHLC require a key and share ten free calls per hour. Hour and minute history grouping require a paid plan. One OHLC range summary does not provide a series of intraday candles. The dashboard uses quotes only and explains the missing chart. Do not build candles from sampled quotes.
 
 ### Kraken for EUR/USD and GBP/USD
 
 These are Kraken venue trades. Label the venue and preserve zero-trade intervals. [Public OHLC](https://docs.kraken.com/api-reference/market-data/get-ohlc-data) provides up to 720 completed intervals plus a forming bar. Verified 1m, 5m, 15m, 1h, 4h, 1D and 1W. Weekly bars sampled here start Thursday UTC. A calendar month must use complete daily coverage and explicit calendar boundaries. A fixed 15-day bar is unsuitable.
 
-[WebSocket v2](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/ohlc) supports both symbols in one connection and updates on trades. Track heartbeat health separately from trade age. [REST guidance](https://support.kraken.com/articles/206548367-what-are-the-api-rate-limits-) recommends at most one public call per second. [WebSocket guidance](https://docs.kraken.com/exchange/guides/websockets/introduction) lists about 150 connection attempts per IP per rolling ten minutes. No concurrent connection allowance was confirmed. Use one shared connection and back off on failures. No keys or paid services required for the tested calls.
+[WebSocket v2](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/ohlc) supports both symbols in one connection and updates on trades. Track heartbeat health separately from trade age. [REST guidance](https://support.kraken.com/articles/206548367-what-are-the-api-rate-limits-) recommends at most one public call per second. [WebSocket guidance](https://docs.kraken.com/exchange/guides/websockets/introduction) lists about 150 connection attempts per IP per rolling ten minutes. No concurrent connection allowance was confirmed. Both forex tickers share one connection. The selected forex chart uses a second connection with bounded reconnects. No keys or paid services required for the tested calls.
 
 [Global terms section 8](https://www.kraken.com/legal/global-terms) restrict use of content to one's own benefit and require permission for other uses. [Regional terms](https://www.kraken.com/legal) vary. Keep any approved evaluation local pending applicable rights. Never publish a venue feed based only on API availability.
 

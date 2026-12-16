@@ -770,3 +770,23 @@ nav,
   font-size: 12px;
   border-bottom: 1px solid var(--edge);
 }
+.metal-panel {
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+}
+.metal-panel h2 {
+  color: #e5ebf4;
+  font-size: 20px;
+}
+.metal-panel p {
+  max-width: 340px;
+  line-height: 1.6;
+}
+.metal-panel strong {
+  color: #e7b423;
+}
+.quote-time {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
