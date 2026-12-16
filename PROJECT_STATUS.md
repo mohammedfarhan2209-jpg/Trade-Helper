@@ -1,6 +1,6 @@
 # Project status
 
-0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare Pages preview deployed from b979815. The existing public Trade-Helper repository is configured as origin. [Public v0.1.0 simulated preview](https://trade-helper.pages.dev/). Automatic deployment of approved and tested updates authorized. GitHub protection now applies to everyone. GitHub confirmed the required verify check. Cloudflare branch controls remain unconfirmed. Local Phase 3 feed handling is in progress. Binance Spot integrated locally for crypto. Public display rights for exchange feeds remain unresolved. See TEST_REPORT.md and APPROVAL_LOG.md.
+0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare Pages preview deployed from b979815. The existing public Trade-Helper repository is configured as origin. [Public v0.1.0 simulated preview](https://trade-helper.pages.dev/). Automatic deployment of approved and tested updates authorized. GitHub protection now applies to everyone. GitHub confirmed the required verify check. Cloudflare branch controls remain unconfirmed. Phase 3 development feeds and Phase 4 indicators are implemented. Binance Spot integrated locally for crypto. Public display rights for exchange feeds remain unresolved. See TEST_REPORT.md and APPROVAL_LOG.md.
 
 ## Roadmap
 
@@ -15,3 +15,5 @@
 Revised initial effort estimate is 132–232 engineering hours including Phase 1. Each phase and update needs approval. Approved updates may deploy automatically after tests pass.
 
 Phase 3 research found a quote-only route for both metals and a local venue-specific route for both forex pairs. See API_PROVIDERS.md. Owner approved both routes. Local markets mode now supports the two spot quotes and both Kraken charts. The public demo remains unchanged.
+
+Phase 4 adds EMAs and traded volume to all eight intervals when history permits. The v0.2.0 live publication remains pending exchange display clearance and release approval. A simulated indicator preview is an alternative for separate review. No public release is part of the feature branch push.

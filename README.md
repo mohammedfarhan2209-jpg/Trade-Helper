@@ -30,3 +30,9 @@ Install the test browser with `npx playwright install --only-shell chromium`, th
 - [Provider review](API_PROVIDERS.md) records data restrictions.
 
 Trade Helper provides analysis tools only. It does not execute trades, guarantee returns or provide personalized investment recommendations.
+
+## Chart indicators
+
+Use **Indicators** to enable EMA 9 and 15 (the defaults), 20, 50, 100 or 200, or add a custom integer period from 1 to 1,000. Choose the color and thickness of each line. Save up to 12 lines and the volume preference in this browser. Settings do not sync across devices. Use Reset defaults and Save settings to restore the initial configuration.
+
+Each EMA starts at the simple mean of its first full period of closes. The forming candle can change until it closes. The chart hides values without sufficient data. The histogram shows reported base asset volume in green for up or flat candles and red for down candles. Missing volume stays unavailable. The demo has no volume feed.

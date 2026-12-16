@@ -21,3 +21,5 @@ Local Binance integration used public read-only endpoints. Expected incremental 
 Metals and FX feasibility checks used unauthenticated public requests only. Six Gold API spot calls and no keyed history calls. Kraken REST and WebSocket samples used public market endpoints. Expected additional cost ₹0. No new infrastructure or subscription.
 
 Approved local markets mode uses public endpoints without credentials. No new service, billing plan or hosting change. Expected incremental cost ₹0. Gold API uses up to four scheduled quote calls per minute per visible tab. No keyed history calls.
+
+Phase 4 calculations and settings run locally. Binance history now requests up to 1,000 candles per load. No new services, paid plans or credentials. Expected incremental charge ₹0.

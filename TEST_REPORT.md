@@ -57,3 +57,11 @@ Fixed an ambiguous watchlist locator during testing. Final checks passed lint, t
 Direct Chromium checks in a test profile using the workspace system trust roots confirmed Gold API XAU and XAG quotes in USD per troy ounce, a 30-second advance in the gold source timestamp, both Kraken tickers and live hourly candles for EUR/USD and GBP/USD. Checked GBP/USD one-minute, weekly and aggregated calendar-month history. A 390px viewport retained its width on the gold screen. Forcing the active Kraken socket closed triggered a disconnected state and a second successful history request.
 
 ESLint, strict TypeScript, both builds, 17 offline unit cases and eight Playwright cases passed. The opt-in Binance probe was skipped. Automated fixtures covered stale metal quotes, rejected malformed values, missing-day rejection, leap-month aggregation, reconnection to live updates and removal of the previous chart when switching to metals. npm audit found zero known vulnerabilities. No Binance, Kraken or Gold API endpoints appeared in either static JavaScript build. No public release.
+
+## Phase 4 indicators and volume
+
+Lint, strict TypeScript, both static builds, 21 offline unit tests and 10 Chromium tests passed. The optional Binance test ran separately and received 1,000 one-minute candles before and after resuming. npm audit reported zero known vulnerabilities. Neither static build included market provider endpoints.
+
+Unit cases covered the simple mean seed, a hand-calculated EMA sequence, all presets, custom periods, repeated forming candle calculations, missing versus zero volume, color direction and invalid settings. Desktop and 375px browser tests saved and restored a custom EMA, removed a preset and reset defaults. The feed test verified a forming close updated EMA 9 to 50.80 without shifting the zoomed time axis.
+
+A live BTC/USDT Chromium session showed reported volume and EMAs on all eight intervals. Monthly EMA 200 correctly indicated insufficient history. Seven frame switches took approximately 1.2 to 2.9 seconds each in this session, including network time and a 250ms observation delay. These samples do not establish a latency guarantee.
