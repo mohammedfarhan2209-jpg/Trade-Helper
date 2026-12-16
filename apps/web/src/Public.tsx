@@ -4,6 +4,7 @@ import { Search, RefreshCw, ArrowUpRight, Check } from 'lucide-react'
 import { watchMarkets, type Price } from '../../../packages/market-data/quotes'
 import { listings, publicMetals } from './publicMarkets'
 import './public.css'
+import { Calendar } from './Calendar'
 
 function Metals() {
   const [quotes, setQuotes] = useState(new Map<string, Price>())
@@ -102,7 +103,8 @@ function App() {
     <>
       <header>
         <img width="32" src="/logo.svg" alt="" />
-        Trade Helper<span>Market dashboard</span>
+        Trade Helper
+        <Calendar />
       </header>
       <main>
         <aside>
