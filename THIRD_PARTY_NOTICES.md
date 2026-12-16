@@ -91,3 +91,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ## Additional client licenses
 See [distributed notices](apps/web/public/licenses.txt) for chart, icon, styling and browser runtime licenses.
+
+## Public market dashboard · v0.2.0 candidate
+
+TradingView supplies a hosted chart under its widget terms. Retain attribution and all provider marks. Gold API supplies USD spot metal quotes.

@@ -73,3 +73,10 @@ The first visual check caught a chart-sized SVG inheriting the 18px icon style a
 Final local checks passed ESLint, strict TypeScript, both builds, 24 offline unit tests and 15 Chromium browser tests. The opt-in Binance network probe was skipped. npm audit reported zero known vulnerabilities. No provider URLs appeared in the static JavaScript bundles.
 
 All nine tools were created with mouse input and again with emulated touch at 375px, then restored after reload. Browser tests covered moving and resizing a trendline, edit styling, lock, duplicate, hide, clear, undo, redo, pan, zoom, resize, timeframe changes, instrument isolation, magnet snapping and saved defaults. Unit cases covered coordinate round trips on all eight frames, including leap-month boundaries. The illustrated example uses simulated data. No real-device or cross-browser claim is implied.
+
+## Public market dashboard · v0.2.0 candidate
+
+Checked the official widget visually in Chromium for all 30 Binance USDT pairs, two ICE forex pairs and ten Cboe One stocks. ETH and BNB took a second check with a longer wait. Observed BTC price movement, updated XAU and XAG values and UTC timestamps, and 15-minute US data delays. Checked desktop and phone layouts. No reliance on direct exchange endpoints for this build. Availability varies by network.
+
+Local lint, types, builds and 24 unit tests passed. The opt-in direct Binance probe was skipped. npm audit reported zero vulnerabilities. The Pages-mode artifact matched the public build byte for byte. No direct exchange or simulated series endpoints found in the public bundle.
+All 16 Playwright tests passed, including public provider failure, search, market switching, narrow layout and stale quote handling.

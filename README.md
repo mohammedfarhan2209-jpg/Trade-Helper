@@ -1,6 +1,14 @@
 # Trade Helper
 
-A browser-based market analysis project. Explore a development dashboard for 50 crypto assets, two metals and two currency pairs. Default development and the public preview use simulated prices. Local markets mode includes Binance Spot crypto charts, Kraken currency charts and Gold API spot quotes. The production build keeps feeds disabled pending display clearance.
+## Public market dashboard · v0.2.0 candidate
+
+Run `npm run build:public` and `npx vite preview apps/web --outDir dist-public`. Search for a symbol or select Crypto, Forex or US stocks. TradingView supplies indicative Binance spot charts for 30 USDT pairs, EUR/USD and GBP/USD via ICE Data Services, and delayed Cboe One prices for ten selected US companies. The list is curated, with no automatic ranking. Gold API supplies spot metal quotes with UTC timestamps. The chart can take several seconds to appear. Use the refresh button to reconnect.
+
+TradingView and Gold API receive browser requests. Prices may differ by venue, be delayed or be unavailable. Check the status inside the chart. This is a display-only dashboard. Custom drawings and EMA settings described below belong to the separate development app.
+
+## Local development dashboard
+
+A browser-based market analysis project. Explore a development dashboard for 50 crypto assets, two metals and two currency pairs. Default development and the original v0.1.0 preview use simulated prices. Local markets mode includes Binance Spot crypto charts, Kraken currency charts and Gold API spot quotes. The basic offline build keeps feeds disabled.
 
 ![Desktop with simulated BTC/USDT candles](docs/desktop.png)
 

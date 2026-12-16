@@ -25,3 +25,7 @@ Approved local markets mode uses public endpoints without credentials. No new se
 Phase 4 calculations and settings run locally. Binance history now requests up to 1,000 candles per load. No new services, paid plans or credentials. Expected incremental charge ₹0.
 
 Phase 5 uses the existing chart library and browser SVG, pointer events and local storage. No new dependency, provider, account or hosting service. Expected additional cost ₹0.
+
+## Public market dashboard · v0.2.0 candidate
+
+Expected ₹0 with existing Pages Free, public GitHub checks, free TradingView widget and Gold API. No new infrastructure, subscriptions or keys. Account-wide usage has not been verified.

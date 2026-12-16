@@ -19,3 +19,7 @@ The markets development mode adds two staggered Gold API quote requests every 30
 ## Drawing layer
 
 A series primitive schedules one projection per animation frame when chart scales change. An SVG overlay uses price scale coordinates and fractional UTC candle positions, including calendar months. Pointer capture drives drag edits. Each completed gesture records a single undo snapshot. The versioned local storage key includes data mode and instrument. Parse failures leave invalid drawing records untouched and edits in memory. Toolbar preferences use a separate local key.
+
+## Public market dashboard · v0.2.0 candidate
+
+The public Vite entry uses React for navigation and Gold API quotes. One official TradingView chart is mounted for the selected instrument. Only the local markets entry passes a Kraken socket to the shared poller. The public bundle excludes the private dashboard, simulated series and direct exchange adapters.

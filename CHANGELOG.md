@@ -23,3 +23,7 @@ Added close-based EMA overlays with six presets, custom periods, configurable co
 ## Unreleased · Phase 5
 
 Added nine basic chart tools, style and object controls, candle snapping, favorites, undo and redo, and instrument-specific autosave. The advanced toolkit remains excluded.
+
+## Public market dashboard · v0.2.0 candidate
+
+Added a public market selector, 30 crypto charts, two FX charts, ten delayed US stock charts, and two spot metal quotes. Preserved the separate private branch and local chart editor.

@@ -9,3 +9,7 @@ Local markets mode has no metals OHLC or daily percentage. Spot timestamps repor
 Long periods can exceed available history, especially on monthly charts. EMA values near the start of a history window can differ from providers that seed them with earlier data. Only exchange-reported traded volume is supported. No tick-count estimates or simulated volumes are shown.
 
 Drawings are stored per browser origin. Clearing site data removes them. Temporary browser sessions and blocked storage can prevent persistence. Undo history does not survive page reloads. The chart overlay assumes the current linear price scale and continuous UTC bars. Touch tests use Chromium emulation.
+
+## Public market dashboard · v0.2.0 candidate
+
+The embedded chart has its own controls. Trade Helper drawings and local indicators cannot be layered over it. The chart reports its own time and status. The app cannot inspect cross-origin prices or detect every outage. Some networks block the widget. Reload or use the TradingView link if blank. Gold and silver have no candles.

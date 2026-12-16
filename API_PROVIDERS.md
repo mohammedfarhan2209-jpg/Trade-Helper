@@ -40,3 +40,9 @@ These are Kraken venue trades. Label the venue and preserve zero-trade intervals
 ### Other options
 
 The ECB daily XML returned reference rates. GBP/USD can be derived from USD per EUR divided by GBP per EUR for the same date. This is a daily estimate only. No fallback approved. [Pyth documentation](https://docs.pyth.network/llms.txt) specifies a key for Hermes price access. Feed metadata lists all four symbols. No authenticated prices requested or rights assumed.
+
+## Public market dashboard · v0.2.0 candidate
+
+[Official TradingView widget](https://www.tradingview.com/widget-docs/widgets/charts/advanced-chart/) · [FAQ](https://www.tradingview.com/widget-docs/faq/data/) · [worldwide](https://www.tradingview.com/widget-docs/markets/worldwide/) · [US](https://www.tradingview.com/widget-docs/markets/north-america/) · [terms](https://www.tradingview.com/policies/).
+
+One free chart at a time, with attribution. TradingView controls history, intervals (initially one hour), refresh, connection limits, availability by region and symbol, and market status. No API keys or direct socket use. No numerical widget quota or uptime guarantee assumed. The FAQ describes crypto and FX as real-time. The embedded charts label prices indicative. US equities use delayed Cboe One data. No extraction, redistribution outside the widget or transfer to the drawing editor. Gold API remains quote-only, with timestamps and a stale warning after 90 seconds.

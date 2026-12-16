@@ -19,3 +19,7 @@ Phase 3 research found a quote-only route for both metals and a local venue-spec
 Phase 4 adds EMAs and traded volume to all eight intervals when history permits. The v0.2.0 live publication remains pending exchange display clearance and release approval. A simulated indicator preview is an alternative for separate review. No public release is part of the feature branch push.
 
 Phases 3 and 4 were verified on the remote feat/market-data branch at 18a13d2. Phase 5 basic drawings are implemented and tested locally on feat/basic-drawings. Production remains the v0.1.0 simulation. No release tag was created.
+
+## Public market dashboard · v0.2.0 candidate
+
+Public work branches from Phase 5, including Phase 3–4 history. Private dashboard remains on feat/private-dashboard. The new entry point uses provider charts and separate metal quotes. Phase 6 remains removed. Release status depends on GitHub and Pages checks.
