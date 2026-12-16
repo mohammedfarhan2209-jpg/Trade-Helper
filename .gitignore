@@ -11,3 +11,5 @@ coverage/
 playwright-report/
 test-results/
 dist-demo/
+dist-private/
+dist-public/

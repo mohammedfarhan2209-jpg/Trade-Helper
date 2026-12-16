@@ -16,6 +16,7 @@ import {
   Clock3,
 } from 'lucide-react'
 import { subscribeQuotes, type Quote } from '../../../packages/market-data/binance'
+import { krakenSocket } from '../../../packages/market-data/kraken'
 import { watchMarkets, type Price } from '../../../packages/market-data/quotes'
 import { localMarkets, localSpot, showSamples } from './providers'
 import { useFeed } from './useFeed'
@@ -234,7 +235,7 @@ function App() {
   }, [tracked])
   const [prices, setPrices] = useState(new Map<string, Price>())
   useEffect(() => {
-    if (localMarkets) return watchMarkets(setPrices)
+    if (localMarkets) return watchMarkets(setPrices, krakenSocket)
   }, [])
   const metal = localMarkets && market.group === 'Metals'
   const spot = metal ? prices.get(market.base) : undefined

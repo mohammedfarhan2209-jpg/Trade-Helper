@@ -1,4 +1,4 @@
-import { krakenSocket } from './kraken'
+import type { krakenSocket } from './kraken'
 
 export type Price = { price: number; observedAt: number; percent?: number; stale?: boolean }
 export function metalPrice(base: string, raw: unknown, now: number): Price {
@@ -18,7 +18,10 @@ export function metalPrice(base: string, raw: unknown, now: number): Price {
   return { price: q.price, observedAt, stale: now - observedAt > 90000 }
 }
 
-export function watchMarkets(publish: (quotes: Map<string, Price>) => void) {
+export function watchMarkets(
+  publish: (quotes: Map<string, Price>) => void,
+  connectForex?: typeof krakenSocket,
+) {
   const rows = new Map<string, Price>()
   const due = new Map<string, number>()
   let controller: AbortController | undefined
@@ -74,7 +77,8 @@ export function watchMarkets(publish: (quotes: Map<string, Price>) => void) {
       if (++failures <= 6) later(() => ticker(signal), Math.min(30000, 1000 * 2 ** (failures - 1)))
     }
     try {
-      krakenSocket(
+      if (!connectForex) return
+      connectForex(
         signal,
         { channel: 'ticker', symbol: ['EUR/USD', 'GBP/USD'] },
         (raw) => {
