@@ -15,3 +15,5 @@ The owner authorizes automatic production publication of approved, tested update
 ## First public preview
 
 [Trade Helper](https://trade-helper.pages.dev/) serves simulated data from b979815, Cloudflare deployment ce93b103-a6b6-4989-b0dd-4cefcdccdb80. First deployment has no previous known stable rollback target. Retain this build for later recovery.
+
+GitHub follow-up: main is protected. Status check enforcement changed from off to everyone, but the branch summary still returned empty checks and contexts. The details endpoint returned HTTP 403. Confirm that verify is listed as a required check before merging. An existing successful job alone cannot establish enforcement.

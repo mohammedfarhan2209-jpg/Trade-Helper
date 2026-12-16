@@ -5,3 +5,9 @@ One npm project contains a Vite, React and Tailwind frontend under apps/web, a H
 Lightweight Charts handles chart rendering. The development entry loads deterministic fixtures behind import.meta.env.DEV. A bounded chart cache and separate watchlist summaries limit memory use. Future phases add basic Canvas primitives, browser IndexedDB for drawings and local preferences. Approved feeds must supply source, quote currency, as-of time, freshness and supported intervals. Use one active chart stream. Bound requests and cache permitted responses using Workers KV only after provisioning approval.
 
 Keep credentials on the Worker. Timer updates and EMA calculations run locally. No account or server database is planned.
+
+## Market data sessions
+
+The local Phase 3 work adds a feed interface in packages/market-data. A feed must match the requested pair, provide UTC candle times in seconds and send observation times in milliseconds. Adapters must respect cancellation, supply complete candle snapshots, and define the next eligible open using the market calendar. The UTC interval helper is for continuous markets only.
+
+A visible chart opens one subscription and requests a history window. History alone stays labelled historical. A recent stream observation is required for live status. Missing closes, gaps or a 15-second silence cause a fresh history request with bounded retry delays. Hidden tabs cancel the session. The chart updates the latest candle in place and reconciles longer changes from history. The registry is empty pending explicit provider approvals.

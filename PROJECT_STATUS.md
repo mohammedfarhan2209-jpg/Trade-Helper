@@ -1,6 +1,6 @@
 # Project status
 
-0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare Pages preview deployed from b979815. The existing public Trade-Helper repository is configured as origin. [Public v0.1.0 simulated preview](https://trade-helper.pages.dev/). Automatic deployment of approved and tested updates authorized. GitHub branch protection and Cloudflare branch controls require owner confirmation before another push. See TEST_REPORT.md and APPROVAL_LOG.md.
+0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare Pages preview deployed from b979815. The existing public Trade-Helper repository is configured as origin. [Public v0.1.0 simulated preview](https://trade-helper.pages.dev/). Automatic deployment of approved and tested updates authorized. GitHub protection now applies to everyone. The required verify check and Cloudflare branch controls remain unconfirmed. Local Phase 3 feed handling is in progress. No provider selected. See TEST_REPORT.md and APPROVAL_LOG.md.
 
 ## Roadmap
 
@@ -12,4 +12,4 @@
 - Phases 9–10 performance, security and regression testing → v0.5.0
 - Phase 11 production verification → v1.0.0
 
-Revised initial effort estimate is 132–232 engineering hours including Phase 1. Each phase and deployment requires a new approval.
+Revised initial effort estimate is 132–232 engineering hours including Phase 1. Each phase and update needs approval. Approved updates may deploy automatically after tests pass.

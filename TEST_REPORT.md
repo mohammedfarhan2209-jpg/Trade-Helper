@@ -25,3 +25,7 @@ Production and demo builds passed locally. Six unit and five Chromium tests pass
 [Hosted preview verification](https://github.com/mohammedfarhan2209-jpg/Trade-Helper/actions/runs/49677069189) passed on b979815, including both builds, Chromium tests and the dependency audit.
 
 Cloudflare Pages reported success for b979815. The project URL returned HTTP 200 via curl with system TLS validation. The HTML, scripts, styles and logo matched dist-demo byte for byte. Direct Chromium navigation in this workspace failed with ERR_CERT_AUTHORITY_INVALID. Fresh 1366px and 390px Chromium contexts using system-validated HTTPS asset fetches rendered the simulation notice, chart and ETH/USDT 4h selection correctly. User also reported successful access on their laptop.
+
+## Phase 3 local foundation
+
+ESLint, TypeScript, both builds, 12 Vitest cases and 6 Chromium tests passed. npm audit reported no known vulnerabilities. Excluded generated dist-demo files from lint after a repeat-build failure. A browser-only fixture verified the time axis stayed identical across a simulated price update after zooming, one subscription remained after switching pairs, and switching to an unsupported pair stopped it. No real feed or provider-specific behavior has been validated.
