@@ -17,3 +17,5 @@ Initial static Pages preview deployed. Expected ₹0 on Free. Dashboard usage an
 Local Binance Spot testing used public market data with no API keys, trading account, paid plan or deployment. Expected additional cost ₹0.
 
 Local Binance integration used public read-only endpoints. Expected incremental cost ₹0. No hosting or billing changes.
+
+Metals and FX feasibility checks used unauthenticated public requests only. Six Gold API spot calls and no keyed history calls. Kraken REST and WebSocket samples used public market endpoints. Expected additional cost ₹0. No new infrastructure or subscription.

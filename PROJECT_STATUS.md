@@ -13,3 +13,5 @@
 - Phase 11 production verification → v1.0.0
 
 Revised initial effort estimate is 132–232 engineering hours including Phase 1. Each phase and update needs approval. Approved updates may deploy automatically after tests pass.
+
+Phase 3 research found a quote-only route for both metals and a local venue-specific route for both forex pairs. See API_PROVIDERS.md. Selection and reduced metals coverage require owner approval. The public demo remains unchanged.
