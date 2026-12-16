@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0b0f15;
+  color: #eef3fa;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  --edge: #252e3b;
+  --mint: #58e3b9;
+  color-scheme: dark;
+}
+header,
+label,
+nav,
+button,
+footer,
+a,
+.title,
+.metals > div,
+.metals {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  height: 62px;
+  padding: 0 2vw;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--edge);
+}
+header span {
+  margin-left: auto;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 13px;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 324px;
+  gap: 14px;
+  margin: 16px 2vw;
+  height: calc(100dvh - 94px);
+  min-height: 565px;
+}
+article,
+aside {
+  display: flex;
+  flex-direction: column;
+  background: #10151e;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+aside {
+  grid-column: 2;
+  grid-row: 1;
+}
+.title,
+footer {
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+h1,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+h1 span {
+  font-size: 16px;
+  font-weight: 500;
+  margin-left: 5px;
+}
+p,
+small,
+span,
+footer {
+  color: #a4b3c7;
+}
+p {
+  font-size: 13px;
+}
+em,
+a {
+  color: var(--mint);
+  font-style: normal;
+}
+.delay {
+  color: #ffca76;
+}
+button,
+input {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: none;
+  padding: 9px 12px;
+  border-radius: 7px;
+}
+button:hover,
+label,
+.title button {
+  background: #1b2330;
+}
+.canvas {
+  position: relative;
+  flex: 1;
+}
+.host,
+.tradingview-widget-container,
+.tradingview-widget-container__widget {
+  width: 100%;
+  height: 100%;
+}
+.host {
+  position: absolute;
+  inset: 0;
+}
+.canvas p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #10151e;
+  text-align: center;
+}
+footer {
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+a {
+  gap: 3px;
+  color: #89baff;
+}
+.metals {
+  padding: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+}
+.metals > div {
+  gap: 6px;
+  align-items: flex-start;
+}
+.metals b {
+  display: block;
+  font-size: 17px;
+}
+.metals small,
+.metals p {
+  font-size: 10px;
+}
+.metals span {
+  border-radius: 50%;
+  background: #293445;
+  padding: 5px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.metals .XAU {
+  color: #ffcd79;
+  background: #372d21;
+}
+.controls {
+  padding: 14px 12px 8px;
+}
+label {
+  padding-left: 10px;
+  border-radius: 8px;
+  color: #a4b3c7;
+}
+input {
+  padding-left: 0;
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+}
+nav {
+  margin-top: 12px;
+  gap: 4px;
+}
+nav button {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 8px;
+}
+[aria-pressed='true'] {
+  color: var(--mint);
+  background: #16332f;
+}
+.list {
+  overflow: auto;
+  padding: 0 12px 12px;
+  scrollbar-width: thin;
+}
+.list button {
+  width: 100%;
+  padding-block: 13px;
+}
+.list svg {
+  margin-left: auto;
+}
+@media (max-width: 800px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin: 8px;
+    gap: 8px;
+  }
+  header {
+    height: 48px;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+  header img {
+    width: 25px;
+  }
+  .list {
+    display: flex;
+    gap: 5px;
+    padding-bottom: 8px;
+  }
+  .list button {
+    white-space: nowrap;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 10px;
+  }
+  .list svg {
+    display: none;
+  }
+  .metals {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  .metals p {
+    width: 100%;
+  }
+  .controls {
+    padding: 7px 10px;
+  }
+  nav {
+    margin-top: 5px;
+  }
+  nav button {
+    padding: 5px;
+  }
+  article {
+    height: max(510px, 74dvh);
+  }
+  .title,
+  footer {
+    padding: 10px 12px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  h1 span {
+    font-size: 14px;
+  }
+}

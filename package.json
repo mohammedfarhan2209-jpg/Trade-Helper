@@ -7,13 +7,16 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev:markets": "vite apps/web --host 127.0.0.1 --mode markets",
+    "dev:binance": "vite apps/web --host 127.0.0.1 --mode binance",
     "dev": "vite apps/web",
     "build": "tsc --noEmit && vite build apps/web",
     "test": "vitest run",
     "lint": "eslint .",
-    "check": "npm run lint && npm test && npm run build",
-    "test:browser": "npm run build && npm run build:demo && playwright test",
-    "build:demo": "vite build apps/web --mode demo --outDir dist-demo"
+    "check": "npm run lint && npm test && npm run build && npm run build:public",
+    "test:browser": "npm run build && npm run build:public && npm run build:demo && playwright test",
+    "build:demo": "vite build apps/web --mode demo --outDir dist-demo",
+    "build:public": "vite build apps/web --mode public --outDir dist-public"
   },
   "dependencies": {
     "hono": "^5.0.3",

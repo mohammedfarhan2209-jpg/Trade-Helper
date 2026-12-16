@@ -1,6 +1,6 @@
 # Project status
 
-0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo prepared locally. Cloudflare connection and public deployment pending. The existing public Trade-Helper repository is configured as origin. No public website release. See TEST_REPORT.md and APPROVAL_LOG.md.
+0.0.1 local foundation verified. Phase 1 complete. Six commits verified on GitHub through ad951bf. Phase 2 pushed through 8a9591e and verified by GitHub Actions. Dedicated v0.1.0 demo verified on GitHub through b979815. Cloudflare Pages preview deployed from b979815. The existing public Trade-Helper repository is configured as origin. [Public v0.1.0 simulated preview](https://trade-helper.pages.dev/). Automatic deployment of approved and tested updates authorized. GitHub protection now applies to everyone. GitHub confirmed the required verify check. Cloudflare branch controls remain unconfirmed. Phase 3 development feeds and Phase 4 indicators are implemented. Binance Spot integrated locally for crypto. Public display rights for exchange feeds remain unresolved. See TEST_REPORT.md and APPROVAL_LOG.md.
 
 ## Roadmap
 
@@ -12,4 +12,14 @@
 - Phases 9–10 performance, security and regression testing → v0.5.0
 - Phase 11 production verification → v1.0.0
 
-Revised initial effort estimate is 132–232 engineering hours including Phase 1. Each phase and deployment requires a new approval.
+Revised initial effort estimate is 132–232 engineering hours including Phase 1. Each phase and update needs approval. Approved updates may deploy automatically after tests pass.
+
+Phase 3 research found a quote-only route for both metals and a local venue-specific route for both forex pairs. See API_PROVIDERS.md. Owner approved both routes. Local markets mode now supports the two spot quotes and both Kraken charts. The public demo remains unchanged.
+
+Phase 4 adds EMAs and traded volume to all eight intervals when history permits. The v0.2.0 live publication remains pending exchange display clearance and release approval. A simulated indicator preview is an alternative for separate review. No public release is part of the feature branch push.
+
+Phases 3 and 4 were verified on the remote feat/market-data branch at 18a13d2. Phase 5 basic drawings are implemented and tested locally on feat/basic-drawings. Production remains the v0.1.0 simulation. No release tag was created.
+
+## Public market dashboard · v0.2.0 candidate
+
+Public work branches from Phase 5, including Phase 3–4 history. Private dashboard remains on feat/private-dashboard. The new entry point uses provider charts and separate metal quotes. Phase 6 remains removed. Release status depends on GitHub and Pages checks.
