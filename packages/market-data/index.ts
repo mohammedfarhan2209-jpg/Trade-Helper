@@ -9,6 +9,7 @@ export type Candle = {
   closed: boolean
 }
 export type Tick = { candle: Candle; observedAt: number }
+export class FeedBlocked extends Error {}
 export type Feed = {
   source: string
   pair: string
@@ -71,11 +72,12 @@ export function startFeed(feed: Feed, publish: (state: State) => void) {
     active = controller
     const { signal } = controller
     let ready = false
-    function drop(reason: State['status'] = 'Disconnected') {
+    let streamLost = false
+    function drop(reason: State['status'] = 'Disconnected', retry = true) {
       if (signal.aborted) return
       cancel()
       publishState(reason)
-      if (++failures <= 6) {
+      if (retry && ++failures <= 6) {
         const delay = Math.min(30000, 1000 * 2 ** (failures - 1))
         timer = setTimeout(connect, delay + Math.random() * 250)
       }
@@ -115,18 +117,26 @@ export function startFeed(feed: Feed, publish: (state: State) => void) {
     void (async () => {
       try {
         // Ignore pre-snapshot ticks. The next complete candle update can replace the open bar.
-        feed.subscribe(signal, receive, () => drop())
+        try {
+          feed.subscribe(signal, receive, () => {
+            streamLost = true
+            if (ready) drop()
+          })
+        } catch {
+          streamLost = true
+        }
         if (signal.aborted) return
         const history = await feed.history(signal)
         if (signal.aborted) return
         const bars = normalize(history, feed.nextOpen)
         if (bars.at(-1)!.time * 1000 > Date.now() + 5000) throw Error('Future history')
         state = { bars, status: 'Historical' }
+        if (streamLost) return drop()
         ready = true
         deadline()
         publish(state)
-      } catch {
-        drop(state.bars.length ? 'Disconnected' : 'Unavailable')
+      } catch (error) {
+        drop(state.bars.length ? 'Disconnected' : 'Unavailable', !(error instanceof FeedBlocked))
       }
     })()
   }

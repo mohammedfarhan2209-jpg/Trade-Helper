@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev:binance": "vite apps/web --host 127.0.0.1 --mode binance",
     "dev": "vite apps/web",
     "build": "tsc --noEmit && vite build apps/web",
     "test": "vitest run",

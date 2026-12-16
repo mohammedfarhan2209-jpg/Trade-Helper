@@ -15,3 +15,5 @@ Preview build verification used 43 seconds on a standard public-repository Ubunt
 Initial static Pages preview deployed. Expected ₹0 on Free. Dashboard usage and billing unverified.
 
 Local Binance Spot testing used public market data with no API keys, trading account, paid plan or deployment. Expected additional cost ₹0.
+
+Local Binance integration used public read-only endpoints. Expected incremental cost ₹0. No hosting or billing changes.

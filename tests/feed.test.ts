@@ -105,3 +105,11 @@ test('unavailable history backs off, stops retrying and never invents bars', asy
   expect(vi.getTimerCount()).toBe(0)
   f.session.stop()
 })
+
+test('an early socket failure preserves the historical snapshot', async () => {
+  const f = fixture()
+  f.connections[0]!.close()
+  await vi.advanceTimersByTimeAsync(0)
+  expect(f.current()).toEqual({ bars: [first, forming], status: 'Disconnected' })
+  f.session.stop()
+})

@@ -15,7 +15,8 @@ import {
   Check,
   Clock3,
 } from 'lucide-react'
-import { showSamples } from './providers'
+import { subscribeQuotes, type Quote } from '../../../packages/market-data/binance'
+import { localSpot, showSamples } from './providers'
 import { useFeed } from './useFeed'
 import { Chart } from './Chart'
 import {
@@ -225,7 +226,13 @@ function App() {
   const data = sample(demo, market)?.[frame]
   const feed = useFeed(market, frame, !showSamples)
   const latest = feed?.bars.at(-1)
-  const day = data?.day
+  const [quotes, setQuotes] = useState(new Map<string, Quote>())
+  const tracked = [...new Set([...watch, market.base])].sort().join(',')
+  useEffect(() => {
+    if (localSpot) return subscribeQuotes(tracked.split(','), setQuotes)
+  }, [tracked])
+  const ticker = quotes.get(market.base)
+  const day = data?.day ?? ticker?.day
   const saved = watch.includes(market.base)
   const fmt = formatter(day?.close ?? 10)
   const positive = day && change(day) >= 0
@@ -285,7 +292,10 @@ function App() {
             </button>
             {day && (
               <>
-                <div className="price">
+                <div
+                  className="price"
+                  title={ticker && 'Binance Spot · ' + new Date(ticker.observedAt).toUTCString()}
+                >
                   {fmt(day.close)}
                   <small className={positive ? 'up' : 'down'}>
                     {positive ? <ArrowUpRight /> : <ArrowDownRight />}
@@ -302,18 +312,14 @@ function App() {
                 </div>
               </>
             )}
-            {latest && (
-              <div className="price">
-                {formatter(latest.close)(latest.close)}
-                <small>{latest.closed ? 'Closed' : 'Forming'}</small>
-              </div>
-            )}
+            {latest && !day && <div className="price">{formatter(latest.close)(latest.close)}</div>}
             {full && <span className="badge">{status}</span>}
           </div>
           {feed && (
             <div className="feed-info" role="status">
               <span>
                 {feed.source} · {pair(market)} · {feed.status}
+                {latest && (latest.closed ? ' · Closed' : ' · Forming')}
               </span>
               {feed.updatedAt !== undefined && (
                 <time>{new Date(feed.updatedAt).toISOString().slice(0, 19).replace('T', ' ')} UTC</time>
@@ -354,7 +360,7 @@ function App() {
         </article>
         <aside>
           <div className="heading">
-            Watchlist <small>{watch.length}</small>
+            Watchlist {localSpot && <small>Binance · UTC</small>} <small>{watch.length}</small>
             <button title="Edit watchlist" onClick={() => open('add')}>
               <Plus />
             </button>
@@ -375,7 +381,8 @@ function App() {
                 <section key={g}>
                   <h2>{g}</h2>
                   {group.map((m) => {
-                    const row = summary(demo, m)
+                    const live = quotes.get(m.base)
+                    const row = summary(demo, m) ?? (live && { day: live.day, spark: undefined })
                     const n = row ? change(row.day) : 0
                     return (
                       <button
@@ -392,7 +399,15 @@ function App() {
                         {row ? (
                           <>
                             <span className={n >= 0 ? 'up' : 'down'}>
-                              <Spark values={row.spark} />
+                              {row.spark ? (
+                                <Spark values={row.spark} />
+                              ) : (
+                                live && (
+                                  <time title="Binance Spot · UTC" style={{ fontSize: 10 }}>
+                                    {new Date(live.observedAt).toISOString().slice(11, 19)}
+                                  </time>
+                                )
+                              )}
                             </span>
                             <span>{formatter(row.day.close)(row.day.close)}</span>
                             <span className={n >= 0 ? 'up' : 'down'}>{pct(n)}</span>

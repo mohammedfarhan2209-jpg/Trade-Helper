@@ -35,3 +35,5 @@ User approved automatic deployment for approved and tested updates. The update a
 The owner requested verification and continuation. Local Phase 3 work is limited to provider-independent code and test fixtures. No provider selection, live network feeds, credentials, push or merge authorized by this step.
 
 The owner approved local Binance testing and saved the required verify check, now confirmed on main. Public market data only. Provider selection, publication of prices and a new GitHub push remain pending.
+
+Owner approved Binance integration for Phase 3. Local development only. No account, credentials, public feed, new push, deployment or paid service.

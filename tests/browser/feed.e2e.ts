@@ -8,7 +8,7 @@ test('updates the existing chart without resetting zoom and releases the previou
     route.fulfill({
       contentType: 'text/javascript',
       body: `
-    export const showSamples=false
+    export const localSpot=false, showSamples=false
     export function feedFor(market,frame){
       if(market.group!=='Crypto')return
       const pair=market.base+'/'+market.quote

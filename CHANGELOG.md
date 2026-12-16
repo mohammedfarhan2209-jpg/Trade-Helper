@@ -11,3 +11,5 @@ Added the responsive chart, eight timeframes, OHLC crosshair readings, line view
 ## v0.1.0 preview (published on Cloudflare Pages)
 
 Added a separate static demo build with a persistent simulated price warning. Standard production builds still exclude demo market data.
+
+Added opt-in Binance Spot development mode for the crypto chart and watchlist. Early stream failures now preserve available history. HTTP access and rate-limit errors stop automatic history retries.

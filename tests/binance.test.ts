@@ -1,5 +1,5 @@
 import { expect, it, vi, afterEach } from 'vitest'
-import { binanceProbe } from './binance'
+import { binanceSpot, miniTicker } from '../packages/market-data/binance'
 import { startFeed, type State } from '../packages/market-data'
 
 afterEach(() => {
@@ -12,10 +12,10 @@ it('keeps monthly and minute Spot candles distinct and rejects broken boundaries
   })
   vi.stubGlobal('fetch', response)
   const signal = new AbortController().signal
-  expect(await binanceProbe('BTC', '1M').history(signal)).toMatchObject([
+  expect(await binanceSpot('BTC', '1M').history(signal)).toMatchObject([
     { time: 1704067200, volume: 0, closed: false },
   ])
-  await expect(binanceProbe('BTC', '1m').history(signal)).rejects.toThrow('boundary')
+  await expect(binanceSpot('BTC', '1m').history(signal)).rejects.toThrow('boundary')
   expect(response.mock.calls[0]?.[0]).toContain('interval=1M')
   expect(response.mock.calls[1]?.[0]).toContain('interval=1m')
 })
@@ -24,7 +24,7 @@ it.runIf(process.env.BINANCE_PROBE === '1')(
   'receives real BTC candles and refreshes after resuming',
   async () => {
     const states: State[] = []
-    const session = startFeed(binanceProbe('BTC', '1m'), (state) => states.push(state))
+    const session = startFeed(binanceSpot('BTC', '1m'), (state) => states.push(state))
     try {
       for (let i = 0; i < 2; i++) {
         const start = states.length
@@ -41,3 +41,30 @@ it.runIf(process.env.BINANCE_PROBE === '1')(
   },
   40000,
 )
+
+it('rejects stale, mismatched and corrupt watchlist updates', () => {
+  const now = Date.now()
+  const parse = (fields: object) =>
+    miniTicker(
+      JSON.stringify({
+        stream: 'btcusdt@miniTicker',
+        data: {
+          e: '24hrMiniTicker',
+          s: 'BTCUSDT',
+          E: now,
+          o: '10',
+          c: '11',
+          l: '8',
+          h: '12',
+          ...fields,
+        },
+      }),
+      new Set(['BTC']),
+      now,
+    )
+  expect(parse({})?.quote.day.close).toBe(11)
+  expect(parse({ s: 'ETHUSDT' })).toBeUndefined()
+  expect(parse({ E: now - 20000 })).toBeUndefined()
+  expect(() => parse({ h: '9' })).toThrow()
+  expect(() => parse({ o: '' })).toThrow()
+})
