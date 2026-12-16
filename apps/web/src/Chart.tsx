@@ -22,12 +22,16 @@ import { digits, formatter, frames, type Frame, type Bar } from './markets'
 
 export function Chart({
   bars,
+  symbol,
+  emptyMessage,
   frame,
   select,
   full,
   toggleFull,
 }: {
   bars?: Bar[]
+  symbol: string
+  emptyMessage?: string
   frame: Frame
   select: (frame: Frame) => void
   full: boolean
@@ -35,13 +39,15 @@ export function Chart({
 }) {
   const host = useRef<HTMLDivElement>(null)
   const api = useRef<IChartApi | null>(null)
-  const [hover, setHover] = useState<Bar>()
+  const [hover, setHover] = useState<number>()
+  const apply = useRef<((rows: Bar[]) => void) | undefined>(undefined)
+  const present = !!bars?.length
   const [line, setLine] = useState(false)
   const [grid, setGrid] = useState(true)
   const [error, setError] = useState(false)
   const [attempt, retry] = useState(0)
   const last = bars?.at(-1)
-  const active = hover ?? last
+  const active = (hover === undefined ? undefined : bars?.[hover]) ?? last
   const format = formatter(last?.close ?? 10)
   function reset() {
     const chart = api.current
@@ -84,12 +90,9 @@ export function Chart({
       })
       api.current = chart
       const priceFormat = { type: 'price' as const, precision, minMove: 10 ** -precision }
-      const data = bars.map((b) => ({ ...b, time: b.time as UTCTimestamp, value: b.close }))
-      if (line)
-        chart.addSeries(LineSeries, { color: '#53dcba', lineWidth: 2, priceFormat }).setData(data)
-      else
-        chart
-          .addSeries(CandlestickSeries, {
+      const series = line
+        ? chart.addSeries(LineSeries, { color: '#53dcba', lineWidth: 2, priceFormat })
+        : chart.addSeries(CandlestickSeries, {
             upColor: '#24c69a',
             downColor: '#fa6073',
             borderVisible: false,
@@ -97,22 +100,43 @@ export function Chart({
             wickDownColor: '#fa6073',
             priceFormat,
           })
-          .setData(data)
-      chart.subscribeCrosshairMove((e) =>
-        setHover(e.logical === undefined ? undefined : bars[e.logical]),
-      )
+      const point = (b: Bar) => ({ ...b, time: b.time as UTCTimestamp, value: b.close })
+      let previous = bars
+      series.setData(bars.map(point))
+      apply.current = (rows) => {
+        if (rows === previous) return
+        const end = rows.at(-1)!
+        // Session updates share old bar objects. A new history window needs full reconciliation.
+        const append = rows.length === previous.length + 1 && rows.at(-2) === previous.at(-1)
+        const replace =
+          rows.length === previous.length &&
+          end.time === previous.at(-1)?.time &&
+          rows.at(-2) === previous.at(-2) &&
+          rows[0]?.time === previous[0]?.time
+        if (append || replace) series.update(point(end))
+        else {
+          series.setData(rows.map(point))
+          setHover(undefined)
+        }
+        previous = rows
+      }
+      chart.subscribeCrosshairMove((e) => setHover(e.logical))
       reset()
     } catch {
       setError(true)
     }
     return () => {
+      apply.current = undefined
       api.current?.remove()
       api.current = null
     }
-  }, [bars, line, frame, attempt])
+  }, [symbol, present, line, frame, attempt])
+  useEffect(() => {
+    if (bars?.length) apply.current?.(bars)
+  }, [bars])
   useEffect(() => {
     api.current?.applyOptions({ grid: { vertLines: { visible: grid }, horzLines: { visible: grid } } })
-  }, [grid, bars, line, attempt])
+  }, [grid, symbol, present, line, frame, attempt])
   return (
     <>
       {bars && (
@@ -170,7 +194,7 @@ export function Chart({
             </div>
           </>
         ) : (
-          <div className="empty">Market data unavailable. No feed is connected.</div>
+          <div className="empty">{emptyMessage ?? 'Market data unavailable. No feed is connected.'}</div>
         )}
       </section>
     </>

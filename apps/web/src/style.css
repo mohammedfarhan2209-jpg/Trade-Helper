@@ -759,3 +759,14 @@ nav,
 @media (max-height: 500px) {
   .preview-notice { padding: 2px 5px; font-size: 10px; }
 }
+.feed-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 12px;
+  border-bottom: 1px solid var(--edge);
+}

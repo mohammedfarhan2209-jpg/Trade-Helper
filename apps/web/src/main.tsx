@@ -15,6 +15,8 @@ import {
   Check,
   Clock3,
 } from 'lucide-react'
+import { showSamples } from './providers'
+import { useFeed } from './useFeed'
 import { Chart } from './Chart'
 import {
   markets,
@@ -29,7 +31,6 @@ import {
 import './style.css'
 
 const preview = import.meta.env.MODE === 'demo'
-const showSamples = import.meta.env.DEV || preview
 if (preview) document.title = 'Trade Helper · v0.1.0 preview · Simulated data'
 
 type Demo = typeof import('./demo')
@@ -222,11 +223,13 @@ function App() {
     setWatch((prev) => (prev.includes(m.base) ? prev.filter((s) => s !== m.base) : [...prev, m.base]))
   }
   const data = sample(demo, market)?.[frame]
+  const feed = useFeed(market, frame, !showSamples)
+  const latest = feed?.bars.at(-1)
   const day = data?.day
   const saved = watch.includes(market.base)
   const fmt = formatter(day?.close ?? 10)
   const positive = day && change(day) >= 0
-  const status = showSamples ? 'Simulated data' : 'No feed'
+  const status = showSamples ? 'Simulated data' : (feed?.status ?? 'No feed')
   return (
     <div
       ref={app}
@@ -245,7 +248,7 @@ function App() {
           <kbd>/</kbd>
         </button>
         <span className="badge">
-          <FlaskConical />
+          {showSamples && <FlaskConical />}
           {status}
         </span>
         <button
@@ -299,8 +302,27 @@ function App() {
                 </div>
               </>
             )}
+            {latest && (
+              <div className="price">
+                {formatter(latest.close)(latest.close)}
+                <small>{latest.closed ? 'Closed' : 'Forming'}</small>
+              </div>
+            )}
             {full && <span className="badge">{status}</span>}
           </div>
+          {feed && (
+            <div className="feed-info" role="status">
+              <span>
+                {feed.source} · {pair(market)} · {feed.status}
+              </span>
+              {feed.updatedAt !== undefined && (
+                <time>{new Date(feed.updatedAt).toISOString().slice(0, 19).replace('T', ' ')} UTC</time>
+              )}
+              {['Unavailable', 'Disconnected', 'Stale'].includes(feed.status) && (
+                <button onClick={feed.retry}>Retry</button>
+              )}
+            </div>
+          )}
           {showSamples && !demo ? (
             <div className="empty">
               {failed ? (
@@ -310,7 +332,15 @@ function App() {
               )}
             </div>
           ) : (
-            <Chart bars={data?.bars} frame={frame} select={select} full={full} toggleFull={fullscreen} />
+            <Chart
+              symbol={pair(market)}
+              emptyMessage={feed?.status === 'Connecting' ? 'Loading history…' : feed?.status}
+              bars={data?.bars ?? (latest ? feed?.bars : undefined)}
+              frame={frame}
+              select={select}
+              full={full}
+              toggleFull={fullscreen}
+            />
           )}
           <footer>
             <span>
