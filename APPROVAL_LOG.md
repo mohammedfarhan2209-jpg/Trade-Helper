@@ -47,3 +47,5 @@ The owner approved local Phase 5 basic drawings. The previous push approval cove
 Owner approved pushing the three tested Phase 5 commits to feat/basic-drawings for backup and checks. An automatic simulated Cloudflare preview may follow. Main and production remain unchanged.
 
 Owner approved local development and testing of a password-protected private live dashboard before Phase 7. Only disposable test credentials were used. Remote push, Worker provisioning, deployment and real secret configuration remain outside this approval.
+
+Owner approved the private dashboard GitHub push to feat/private-dashboard only. No merge, private deployment, password setup or billing changes authorized. The automatic Pages branch preview uses simulated prices.
