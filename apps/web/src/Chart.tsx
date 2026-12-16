@@ -5,6 +5,7 @@ import {
   createChart,
   CrosshairMode,
   LineSeries,
+  HistogramSeries,
   type IChartApi,
   type UTCTimestamp,
 } from 'lightweight-charts'
@@ -12,12 +13,15 @@ import {
   ChartCandlestick,
   ChartLine,
   Grid2X2,
+  SlidersHorizontal,
   Maximize,
   Minimize,
   Minus,
   Plus,
   RotateCcw,
 } from 'lucide-react'
+import { Indicators, loadIndicators } from './Indicators'
+import { ema, emaAt, volumePoint } from '../../../packages/market-data/indicators'
 import { digits, formatter, frames, type Frame, type Bar } from './markets'
 
 export function Chart({
@@ -46,6 +50,10 @@ export function Chart({
   const [grid, setGrid] = useState(true)
   const [error, setError] = useState(false)
   const [attempt, retry] = useState(0)
+  const [settings, configure] = useState(loadIndicators)
+  const [editing, edit] = useState(false)
+  const [values, setValues] = useState<Map<number, (number | undefined)[]>>(new Map())
+  const withVolume = settings.volume && !!bars?.some((row) => row.volume !== undefined)
   const last = bars?.at(-1)
   const active = (hover === undefined ? undefined : bars?.[hover]) ?? last
   const format = formatter(last?.close ?? 10)
@@ -79,7 +87,10 @@ export function Chart({
           fontFamily: 'Arial, sans-serif',
         },
         grid: { vertLines: { color: '#1a212b' }, horzLines: { color: '#1a212b' } },
-        rightPriceScale: { borderColor: '#232b36', scaleMargins: { top: 0.15, bottom: 0.11 } },
+        rightPriceScale: {
+          borderColor: '#232b36',
+          scaleMargins: { top: 0.15, bottom: withVolume ? 0.27 : 0.11 },
+        },
         timeScale: {
           timeVisible: ['1m', '5m', '15m', '1h', '4h'].includes(frame),
           borderColor: '#232b36',
@@ -103,6 +114,54 @@ export function Chart({
       const point = (b: Bar) => ({ ...b, time: b.time as UTCTimestamp, value: b.close })
       let previous = bars
       series.setData(bars.map(point))
+      const lines = settings.averages
+        .filter((a) => a.enabled)
+        .map((a) => ({
+          period: a.period,
+          values: [] as (number | undefined)[],
+          series: chart.addSeries(LineSeries, {
+            color: a.color,
+            lineWidth: a.width,
+            priceFormat,
+            lastValueVisible: false,
+            priceLineVisible: false,
+            crosshairMarkerVisible: false,
+          }),
+        }))
+      const histogram = withVolume
+        ? chart.addSeries(HistogramSeries, {
+            priceScaleId: 'volume',
+            priceFormat: { type: 'volume' },
+            lastValueVisible: false,
+            priceLineVisible: false,
+          })
+        : undefined
+      histogram?.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } })
+      const volume = (bar: Bar) => ({ ...volumePoint(bar), time: bar.time as UTCTimestamp })
+      function indicators(rows: Bar[], incremental: boolean) {
+        const end = rows.length - 1
+        for (const item of lines) {
+          if (incremental) {
+            const value = emaAt(rows, item.period, end, item.values[end - 1])
+            item.values[end] = value
+            if (value !== undefined) item.series.update({ time: rows[end]!.time as UTCTimestamp, value })
+          } else {
+            item.values = ema(rows, item.period)
+            item.series.setData(
+              rows
+                .slice(item.period - 1)
+                .map((bar, i) => ({
+                  time: bar.time as UTCTimestamp,
+                  value: item.values[i + item.period - 1]!,
+                })),
+            )
+          }
+        }
+        if (incremental) histogram?.update(volume(rows[end]!))
+        else histogram?.setData(rows.map(volume))
+        setValues(new Map(lines.map((item) => [item.period, item.values])))
+      }
+      indicators(bars, false)
       apply.current = (rows) => {
         if (rows === previous) return
         const end = rows.at(-1)!
@@ -118,6 +177,7 @@ export function Chart({
           series.setData(rows.map(point))
           setHover(undefined)
         }
+        indicators(rows, append || replace)
         previous = rows
       }
       chart.subscribeCrosshairMove((e) => setHover(e.logical))
@@ -130,13 +190,13 @@ export function Chart({
       api.current?.remove()
       api.current = null
     }
-  }, [symbol, present, line, frame, attempt])
+  }, [symbol, present, line, frame, attempt, settings, withVolume])
   useEffect(() => {
     if (bars?.length) apply.current?.(bars)
   }, [bars])
   useEffect(() => {
     api.current?.applyOptions({ grid: { vertLines: { visible: grid }, horzLines: { visible: grid } } })
-  }, [grid, symbol, present, line, frame, attempt])
+  }, [grid, symbol, present, line, frame, attempt, settings, withVolume])
   return (
     <>
       {bars && (
@@ -169,6 +229,43 @@ export function Chart({
           </div>
         </div>
       )}
+      {bars && active && (
+        <div className="studies">
+          <button onClick={() => edit(true)} title="Indicators">
+            <SlidersHorizontal />
+            Indicators
+          </button>
+          <div className="study-values">
+            {settings.averages
+              .filter((a) => a.enabled)
+              .map((a) => {
+                const value = values.get(a.period)?.[
+                  hover !== undefined && bars[hover] ? hover : bars.length - 1
+                ]
+                return (
+                  <span key={a.period} style={{ color: a.color }}>
+                    EMA {a.period}{' '}
+                    <b>{value === undefined ? 'Needs ' + a.period + ' bars' : format(value)}</b>
+                  </span>
+                )
+              })}
+            {settings.volume && (
+              <span>
+                Volume{' '}
+                <b>
+                  {active.volume === undefined
+                    ? 'unavailable'
+                    : active.volume.toLocaleString('en-US', { maximumSignificantDigits: 9 }) +
+                      ' ' +
+                      symbol.split('/')[0] +
+                      ' traded'}
+                </b>
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+      {editing && <Indicators settings={settings} apply={configure} close={() => edit(false)} />}
       <section className="plot" aria-label="Price chart">
         <div ref={host} className="canvas" />
         {error ? (

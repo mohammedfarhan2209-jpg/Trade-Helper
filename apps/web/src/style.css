@@ -757,7 +757,10 @@ nav,
   font-size: 12px;
 }
 @media (max-height: 500px) {
-  .preview-notice { padding: 2px 5px; font-size: 10px; }
+  .preview-notice {
+    padding: 2px 5px;
+    font-size: 10px;
+  }
 }
 .feed-info {
   display: flex;
@@ -789,4 +792,120 @@ nav,
 .quote-time {
   font-size: 10px;
   font-variant-numeric: tabular-nums;
+}
+.studies,
+.study-values,
+.indicator-title,
+.indicator-buttons,
+.indicator-row,
+.indicator-add {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.studies {
+  padding: 3px 13px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 12px;
+}
+.studies button {
+  color: var(--mint);
+  font-size: 12px;
+}
+.studies svg {
+  width: 15px;
+  height: 15px;
+}
+.study-values {
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  color: var(--dim);
+  gap: 18px;
+}
+.study-values b {
+  font-weight: 500;
+  margin-left: 3px;
+  color: #e3e9f1;
+}
+.indicators {
+  padding: 18px;
+  max-height: 86dvh;
+  overflow: auto;
+  accent-color: var(--mint);
+}
+.indicator-title,
+.indicator-buttons {
+  justify-content: space-between;
+}
+.indicator-title h2 {
+  font-size: 19px;
+  font-weight: 600;
+}
+.indicators p {
+  font-size: 13px;
+  margin: 10px 0;
+  color: var(--dim);
+}
+.indicators p[role='alert'] {
+  color: var(--red);
+}
+.indicator-row {
+  border-bottom: 1px solid var(--edge);
+  padding: 6px 0;
+}
+.indicators label {
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+}
+.indicators input[type='checkbox'] {
+  height: 16px;
+  width: 16px;
+}
+.indicators input[type='color'] {
+  width: 34px;
+  height: 28px;
+  cursor: pointer;
+}
+.indicators select,
+.indicator-add input {
+  border: 1px solid #354253;
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 7px;
+}
+.indicator-add {
+  margin: 14px 0;
+}
+.indicator-add input {
+  min-width: 0;
+  flex: 1;
+}
+.indicator-add button {
+  color: var(--mint);
+}
+.volume-option {
+  padding: 10px 0;
+}
+.indicator-buttons {
+  margin-top: 16px;
+}
+.indicator-buttons button:last-child {
+  color: #092921;
+  background: var(--mint);
+  padding: 10px 14px;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .studies {
+    padding: 2px 5px;
+    gap: 6px;
+  }
+  .indicator-row {
+    gap: 6px;
+  }
+  .indicators {
+    padding: 12px;
+  }
 }

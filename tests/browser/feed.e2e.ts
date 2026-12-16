@@ -36,6 +36,7 @@ test('updates the existing chart without resetting zoom and releases the previou
   await page.evaluate(() => window.dispatchEvent(new Event('test-tick')))
   await expect(page.locator('.feed-info')).toContainText('BTC/USDT · Live')
   await expect(page.locator('.ohlc')).toContainText('54.00')
+  await expect(page.locator('.study-values')).toContainText('50.80')
   expect((await axis.screenshot()).equals(before)).toBe(true)
   await page.getByRole('button', { name: 'ETH/USDT' }).click()
   await expect(page.locator('.feed-info')).toContainText('ETH/USDT · Historical')

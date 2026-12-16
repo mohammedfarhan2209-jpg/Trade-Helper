@@ -61,6 +61,7 @@ test('Binance mode connects only the selected candle stream and a combined watch
   await page.goto('http://127.0.0.1:5177')
   await expect(page.locator('.feed-info')).toContainText('Binance Spot · BTC/USDT · Live · Forming')
   await expect(page.locator('.ohlc')).toContainText('55.00')
+  await expect(page.locator('.study-values')).toContainText('1 BTC traded')
   await expect(page.getByRole('button', { name: 'BTC/USDT', exact: true })).toContainText('+10.00%')
   await page.getByRole('button', { name: 'ETH/USDT' }).click()
   await expect(page.locator('.feed-info')).toContainText('ETH/USDT · Live')
