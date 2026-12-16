@@ -23,3 +23,7 @@ Phases 3 and 4 were verified on the remote feat/market-data branch at 18a13d2. P
 ## Public market dashboard · v0.2.0 candidate
 
 Public work branches from Phase 5, including Phase 3–4 history. Private dashboard remains on feat/private-dashboard. The new entry point uses provider charts and separate metal quotes. Phase 6 remains removed. Release status depends on GitHub and Pages checks.
+
+## v0.2.0 public deployment · 2026-12-16
+
+[Trade Helper](https://trade-helper.pages.dev/) is public at 18df898 via PR #1. Private work remains on feat/private-dashboard at 1a49c8f. Phase 7 requires separate approval.

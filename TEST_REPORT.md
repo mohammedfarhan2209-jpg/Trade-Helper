@@ -80,3 +80,7 @@ Checked the official widget visually in Chromium for all 30 Binance USDT pairs, 
 
 Local lint, types, builds and 24 unit tests passed. The opt-in direct Binance probe was skipped. npm audit reported zero vulnerabilities. The Pages-mode artifact matched the public build byte for byte. No direct exchange or simulated series endpoints found in the public bundle.
 All 16 Playwright tests passed, including public provider failure, search, market switching, narrow layout and stale quote handling.
+
+## v0.2.0 public deployment · 2026-12-16
+
+Both verify jobs, Pages preview, Pages production and post-merge verify passed. Production JS and CSS matched the tested public build. Signed-out Chromium loaded BTC/USDT and delayed NVDA on desktop and EUR/USD at phone width. Observed changing BTC prices and refreshed gold and silver quotes after 30 seconds.

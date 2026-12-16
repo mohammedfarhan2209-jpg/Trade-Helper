@@ -49,3 +49,7 @@ Owner approved pushing the three tested Phase 5 commits to feat/basic-drawings f
 ## Public market dashboard · v0.2.0 candidate
 
 Owner requested a separate public dashboard and retention of the private fallback. Approved the official free TradingView chart widget under its widget terms, 30 crypto instruments and a separate delayed list of ten US stocks. Gold API quote approval remains in place. No trading permissions, credentials or paid plans.
+
+## v0.2.0 public deployment · 2026-12-16
+
+Owner authorized the push of e1bdcf5, PR, checked merge and automatic publication. PR #1 merged as 18df898 after both verify jobs and Pages preview succeeded.

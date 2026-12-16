@@ -27,3 +27,7 @@ Added nine basic chart tools, style and object controls, candle snapping, favori
 ## Public market dashboard · v0.2.0 candidate
 
 Added a public market selector, 30 crypto charts, two FX charts, ten delayed US stock charts, and two spot metal quotes. Preserved the separate private branch and local chart editor.
+
+## v0.2.0 public deployment · 2026-12-16
+
+Published the 44-instrument public dashboard at the original URL. Includes indicative crypto and forex charts, delayed US stocks and spot metal quotes. The local drawing editor remains separate.
