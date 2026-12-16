@@ -29,3 +29,11 @@ Cloudflare Pages reported success for b979815. The project URL returned HTTP 200
 ## Phase 3 local foundation
 
 ESLint, TypeScript, both builds, 12 Vitest cases and 6 Chromium tests passed. npm audit reported no known vulnerabilities. Excluded generated dist-demo files from lint after a repeat-build failure. A browser-only fixture verified the time axis stayed identical across a simulated price update after zooming, one subscription remained after switching pairs, and switching to an unsupported pair stopped it. No real feed or provider-specific behavior has been validated.
+
+## Binance Spot local experiment, 16 December 2026 UTC
+
+- Sampled 50 USDT pairs across 1m, 5m, 15m, 1h, 4h, 1d, 1w and 1M. All 400 public REST requests succeeded. Checked 10,440 candles (125 one-minute bars per pair and up to 12 for each other interval) for contiguous timestamps, durations, price bounds, nonnegative volume and latest window freshness.
+- For each pair, aggregated 60 one-minute candles using decimal arithmetic. All 50 matched Binance's completed 23:00 UTC hourly OHLC and base volume for December 15.
+- A 90-second combined WebSocket sample delivered 1,378 mini ticker updates covering all 50 pairs and 44 BTC one-minute candle events. Both closed BTC candles matched subsequent REST readings for all five values. These comparisons check internal consistency across Binance endpoints. They do not establish independent market accuracy or long-term uptime.
+- The opt-in BTC probe passed initial history, live updates, pause, fresh history and resumed updates. Default run passed 13 tests and skipped the opt-in case. Both cases in the probe file passed with the flag enabled. Lint, type checks, production and demo builds, and six Chromium tests passed. npm audit reported zero known vulnerabilities. Neither web bundle contained the Binance endpoint.
+- GitHub listed verify from Actions app 15368 as required for everyone on main. Both verify and Cloudflare Pages succeeded for b979815. No merge or deployment was triggered during testing.

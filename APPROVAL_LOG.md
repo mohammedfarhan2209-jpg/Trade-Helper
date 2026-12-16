@@ -33,3 +33,5 @@ First public simulated preview deployed by the user. Automatic publishing settin
 User approved automatic deployment for approved and tested updates. The update approval covers publication after successful checks. GitHub denied ruleset creation (HTTP 403). Remote settings remain unverified. No new publication.
 
 The owner requested verification and continuation. Local Phase 3 work is limited to provider-independent code and test fixtures. No provider selection, live network feeds, credentials, push or merge authorized by this step.
+
+The owner approved local Binance testing and saved the required verify check, now confirmed on main. Public market data only. Provider selection, publication of prices and a new GitHub push remain pending.

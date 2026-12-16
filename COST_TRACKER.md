@@ -13,3 +13,5 @@ Phase 2 hosted verification used a standard public-repository Ubuntu runner for 
 Preview build verification used 43 seconds on a standard public-repository Ubuntu runner. Expected charge ₹0.
 
 Initial static Pages preview deployed. Expected ₹0 on Free. Dashboard usage and billing unverified.
+
+Local Binance Spot testing used public market data with no API keys, trading account, paid plan or deployment. Expected additional cost ₹0.
