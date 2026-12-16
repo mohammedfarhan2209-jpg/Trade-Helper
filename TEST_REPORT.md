@@ -65,3 +65,11 @@ Lint, strict TypeScript, both static builds, 21 offline unit tests and 10 Chromi
 Unit cases covered the simple mean seed, a hand-calculated EMA sequence, all presets, custom periods, repeated forming candle calculations, missing versus zero volume, color direction and invalid settings. Desktop and 375px browser tests saved and restored a custom EMA, removed a preset and reset defaults. The feed test verified a forming close updated EMA 9 to 50.80 without shifting the zoomed time axis.
 
 A live BTC/USDT Chromium session showed reported volume and EMAs on all eight intervals. Monthly EMA 200 correctly indicated insufficient history. Seven frame switches took approximately 1.2 to 2.9 seconds each in this session, including network time and a 250ms observation delay. These samples do not establish a latency guarantee.
+
+## Phase 5 basic drawing tools
+
+The first visual check caught a chart-sized SVG inheriting the 18px icon style and overlapping selection and zoom controls. Explicit pane dimensions and separated controls fixed both issues. The first browser test used an ambiguous text field locator. The revised test identifies the annotation field by name.
+
+Final local checks passed ESLint, strict TypeScript, both builds, 24 offline unit tests and 15 Chromium browser tests. The opt-in Binance network probe was skipped. npm audit reported zero known vulnerabilities. No provider URLs appeared in the static JavaScript bundles.
+
+All nine tools were created with mouse input and again with emulated touch at 375px, then restored after reload. Browser tests covered moving and resizing a trendline, edit styling, lock, duplicate, hide, clear, undo, redo, pan, zoom, resize, timeframe changes, instrument isolation, magnet snapping and saved defaults. Unit cases covered coordinate round trips on all eight frames, including leap-month boundaries. The illustrated example uses simulated data. No real-device or cross-browser claim is implied.

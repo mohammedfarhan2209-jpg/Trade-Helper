@@ -19,3 +19,7 @@ Added local XAU/USD and XAG/USD quotes and Kraken EUR/USD and GBP/USD charts. Th
 ## Unreleased · Phase 4
 
 Added close-based EMA overlays with six presets, custom periods, configurable colors and widths, browser-local preferences and traded volume bars. Increased Binance history for long averages. Missing history and volume are explicitly labelled.
+
+## Unreleased · Phase 5
+
+Added nine basic chart tools, style and object controls, candle snapping, favorites, undo and redo, and instrument-specific autosave. The advanced toolkit remains excluded.

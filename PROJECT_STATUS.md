@@ -17,3 +17,5 @@ Revised initial effort estimate is 132–232 engineering hours including Phase 1
 Phase 3 research found a quote-only route for both metals and a local venue-specific route for both forex pairs. See API_PROVIDERS.md. Owner approved both routes. Local markets mode now supports the two spot quotes and both Kraken charts. The public demo remains unchanged.
 
 Phase 4 adds EMAs and traded volume to all eight intervals when history permits. The v0.2.0 live publication remains pending exchange display clearance and release approval. A simulated indicator preview is an alternative for separate review. No public release is part of the feature branch push.
+
+Phases 3 and 4 were verified on the remote feat/market-data branch at 18a13d2. Phase 5 basic drawings are implemented and tested locally on feat/basic-drawings. Production remains the v0.1.0 simulation. No release tag was created.

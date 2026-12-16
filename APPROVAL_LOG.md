@@ -41,3 +41,7 @@ Owner approved Binance integration for Phase 3. Local development only. No accou
 Owner approved Gold API spot-only prices for XAU/USD and XAG/USD and local Kraken EUR/USD and GBP/USD integration. No authorization for a new remote push, public release, credentials or paid data.
 
 Owner approved Phase 4 and the combined Phase 3 and 4 push to feat/market-data after tests and credential review. No merge, tag or production change is included. The public branch may trigger a simulated Cloudflare preview.
+
+The owner approved local Phase 5 basic drawings. The previous push approval covered Phases 3 and 4 only. No remote publication or change to main is included in Phase 5 development.
+
+Owner approved pushing the three tested Phase 5 commits to feat/basic-drawings for backup and checks. An automatic simulated Cloudflare preview may follow. Main and production remain unchanged.

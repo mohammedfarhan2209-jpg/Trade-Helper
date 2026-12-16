@@ -15,3 +15,7 @@ A visible chart opens one subscription and requests a history window. History al
 ## Local markets
 
 The markets development mode adds two staggered Gold API quote requests every 30 seconds and one Kraken ticker subscription for both currency pairs. A selected forex chart adds one Kraken OHLC stream. A 15-second gap in trades marks the chart Quiet while heartbeat messages keep the connection healthy. Transport loss or a new interval without a final close triggers a history refresh. The monthly chart aggregates UTC daily bars, skips a partial leading month and replaces the active day on every update. Weekly bars follow the exchange boundary. Hidden tabs stop all market connections.
+
+## Drawing layer
+
+A series primitive schedules one projection per animation frame when chart scales change. An SVG overlay uses price scale coordinates and fractional UTC candle positions, including calendar months. Pointer capture drives drag edits. Each completed gesture records a single undo snapshot. The versioned local storage key includes data mode and instrument. Parse failures leave invalid drawing records untouched and edits in memory. Toolbar preferences use a separate local key.
