@@ -27,3 +27,9 @@ Public work branches from Phase 5, including Phase 3–4 history. Private dashbo
 ## v0.2.0 public deployment · 2026-12-16
 
 [Trade Helper](https://trade-helper.pages.dev/) is public at 18df898 via PR #1. Private work remains on feat/private-dashboard at 1a49c8f. Phase 7 requires separate approval.
+
+## Phase 7 · Calendar and countdowns
+
+Local calendar covers 48 selected entries including four published figures and 44 scheduled events at review. The static schedule requires periodic review. Other pending work includes additional result coverage, news, saved watchlists, preferences, performance, security, regression testing and handover. Current public scope assumes TradingView remains embedded and the separate local drawing editor stays separate.
+
+Remaining work estimate from the start of Phase 7 is 45–75 engineering hours, including 10–16 for the calendar, 15–25 for Phase 8, 15–25 for Phases 9–10 and 5–9 for Phase 11. Timing depends on free provider availability and approvals.

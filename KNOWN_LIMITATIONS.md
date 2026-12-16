@@ -13,3 +13,7 @@ Drawings are stored per browser origin. Clearing site data removes them. Tempora
 ## Public market dashboard · v0.2.0 candidate
 
 The embedded chart has its own controls. Trade Helper drawings and local indicators cannot be layered over it. The chart reports its own time and status. The app cannot inspect cross-origin prices or detect every outage. Some networks block the widget. Reload or use the TradingView link if blank. Gold and silver have no candles.
+
+## Calendar
+
+Current coverage is selected events through March 2027. Schedule revisions and non-BLS results require manual updates. No comprehensive speech feed or consensus forecasts. An unverified past event stays awaiting release until verified. No guarantee of availability, immediate publication or synchronization between devices. Countdown accuracy depends on the device clock.

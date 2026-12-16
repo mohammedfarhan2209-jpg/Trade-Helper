@@ -84,3 +84,7 @@ All 16 Playwright tests passed, including public provider failure, search, marke
 ## v0.2.0 public deployment · 2026-12-16
 
 Both verify jobs, Pages preview, Pages production and post-merge verify passed. Production JS and CSS matched the tested public build. Signed-out Chromium loaded BTC/USDT and delayed NVDA on desktop and EUR/USD at phone width. Observed changing BTC prices and refreshed gold and silver quotes after 30 seconds.
+
+## Phase 7 · Local
+
+Lint, type checking, baseline, public and demo builds passed. 28 unit tests passed, with the optional direct Binance probe skipped. All 17 browser tests passed. npm audit reported zero vulnerabilities. Verified phone and desktop calendar layouts. Tested UTC rollover, DST, Monday weeks, missing observations, status overrides, calendar filters, release time transitions and preserving the chart. Recalculated the most recent four archived figures using the official BLS series and confirmed agreement. Future release polling used a controlled browser fixture.

@@ -48,3 +48,9 @@ Each EMA starts at the simple mean of its first full period of closes. The formi
 ## Drawing on the chart
 
 Select the pencil on a chart to open [the nine basic tools](DRAWING_TOOLS.md). Drag or tap twice to draw. Use the layers button to manage annotations for the current instrument. Saved drawings stay in this browser on this website.
+
+## Economic calendar · Phase 7
+
+In the public build, use the calendar in the header. Countdown times use the device clock. India Standard Time is the default. Choose a date range, country or region, currency, estimated impact or time zone. Upcoming includes the last 24 hours so a just-ended timer stays visible. All dates includes previous releases. Escape or the close button returns to the same chart.
+
+The reviewed schedule covers selected dates from December 2026 through March 2027. Always check the original source before relying on a time. N/A means a value is unavailable. Estimated impact reflects the event type and cannot predict price movements.

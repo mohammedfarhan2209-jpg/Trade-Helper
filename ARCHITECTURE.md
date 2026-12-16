@@ -23,3 +23,7 @@ A series primitive schedules one projection per animation frame when chart scale
 ## Public market dashboard · v0.2.0 candidate
 
 The public Vite entry uses React for navigation and Gold API quotes. One official TradingView chart is mounted for the selected instrument. Only the local markets entry passes a Kraken socket to the shared poller. The public bundle excludes the private dashboard, simulated series and direct exchange adapters.
+
+## Phase 7
+
+Calendar state lives in a separate React component so one-second ticks preserve the chart. Timed events use UTC milliseconds and IANA time zones. Date-only entries use the issuing institution's local date. The event list uses a Monday-based week. The browser only polls BLS after release. The remaining schedule is a versioned snapshot. High estimated impact covers monetary policy decisions and minutes, GDP, US payrolls, unemployment, inflation and retail sales. Medium covers secondary national releases including housing and job openings. Low covers regional labor releases. Ratings are editorial estimates.

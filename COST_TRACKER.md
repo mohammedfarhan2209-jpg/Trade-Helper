@@ -29,3 +29,7 @@ Phase 5 uses the existing chart library and browser SVG, pointer events and loca
 ## Public market dashboard · v0.2.0 candidate
 
 Expected ₹0 with existing Pages Free, public GitHub checks, free TradingView widget and Gold API. No new infrastructure, subscriptions or keys. Account-wide usage has not been verified.
+
+## Phase 7
+
+Expected incremental cost ₹0. Existing static hosting and keyless BLS v1. No new accounts, services, payments or quota increases.

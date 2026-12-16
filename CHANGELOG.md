@@ -31,3 +31,7 @@ Added a public market selector, 30 crypto charts, two FX charts, ten delayed US 
 ## v0.2.0 public deployment · 2026-12-16
 
 Published the 44-instrument public dashboard at the original URL. Includes indicative crypto and forex charts, delayed US stocks and spot metal quotes. The local drawing editor remains separate.
+
+## Unreleased · Phase 7
+
+Added a filterable calendar with a dashboard countdown, five time zones, links to official sources, impact estimates and selected US release figures.
