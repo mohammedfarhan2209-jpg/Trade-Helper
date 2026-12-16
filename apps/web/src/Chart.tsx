@@ -1,3 +1,6 @@
+import { Drawings } from './Drawings'
+import type { View } from './drawingModel'
+import { showSamples } from './providers'
 import { useEffect, useRef, useState } from 'react'
 import {
   CandlestickSeries,
@@ -7,6 +10,7 @@ import {
   LineSeries,
   HistogramSeries,
   type IChartApi,
+  type Logical,
   type UTCTimestamp,
 } from 'lightweight-charts'
 import {
@@ -41,6 +45,7 @@ export function Chart({
   full: boolean
   toggleFull: () => void
 }) {
+  const [view, setView] = useState<View>()
   const host = useRef<HTMLDivElement>(null)
   const api = useRef<IChartApi | null>(null)
   const [hover, setHover] = useState<number>()
@@ -73,6 +78,8 @@ export function Chart({
       scale.setVisibleLogicalRange({ from: range.to - (range.to - range.from) * factor, to: range.to })
   }
   useEffect(() => {
+    let paint = 0
+    setView(undefined)
     setHover(undefined)
     setError(false)
     if (!host.current || !bars || !last) return
@@ -111,6 +118,44 @@ export function Chart({
             wickDownColor: '#fa6073',
             priceFormat,
           })
+      // Read both scales after the chart finishes each invalidated layout.
+      function project() {
+        paint = 0
+        const { width, height } = chart.paneSize()
+        const scale = chart.timeScale()
+        const origin = scale.logicalToCoordinate(0 as Logical)
+        const second = scale.logicalToCoordinate(1 as Logical)
+        const top = series.coordinateToPrice(0),
+          bottom = series.coordinateToPrice(height)
+        if (
+          !width ||
+          !height ||
+          origin === null ||
+          second === null ||
+          second <= origin ||
+          top === null ||
+          bottom === null ||
+          top === bottom
+        )
+          return
+        const next = { width, height, origin, step: second - origin, top, bottom }
+        setView((old) =>
+          old &&
+          old.width === width &&
+          old.height === height &&
+          old.step === next.step &&
+          old.origin === origin &&
+          old.top === top &&
+          old.bottom === bottom
+            ? old
+            : next,
+        )
+      }
+      series.attachPrimitive({
+        updateAllViews() {
+          if (!paint) paint = requestAnimationFrame(project)
+        },
+      })
       const point = (b: Bar) => ({ ...b, time: b.time as UTCTimestamp, value: b.close })
       let previous = bars
       series.setData(bars.map(point))
@@ -148,12 +193,10 @@ export function Chart({
           } else {
             item.values = ema(rows, item.period)
             item.series.setData(
-              rows
-                .slice(item.period - 1)
-                .map((bar, i) => ({
-                  time: bar.time as UTCTimestamp,
-                  value: item.values[i + item.period - 1]!,
-                })),
+              rows.slice(item.period - 1).map((bar, i) => ({
+                time: bar.time as UTCTimestamp,
+                value: item.values[i + item.period - 1]!,
+              })),
             )
           }
         }
@@ -189,6 +232,7 @@ export function Chart({
       apply.current = undefined
       api.current?.remove()
       api.current = null
+      cancelAnimationFrame(paint)
     }
   }, [symbol, present, line, frame, attempt, settings, withVolume])
   useEffect(() => {
@@ -274,6 +318,15 @@ export function Chart({
           </div>
         ) : active ? (
           <>
+            {view && bars && (
+              <Drawings
+                key={symbol + frame}
+                storageKey={'trade-helper.drawings.v1.' + (showSamples ? 'demo.' : 'market.') + symbol}
+                view={view}
+                bars={bars}
+                frame={frame}
+              />
+            )}
             <div className={'ohlc ' + (active.close >= active.open ? 'up' : 'down')}>
               {(['open', 'high', 'low', 'close'] as const).map((k) => (
                 <span key={k}>

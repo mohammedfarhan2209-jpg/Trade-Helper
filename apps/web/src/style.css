@@ -909,3 +909,210 @@ nav,
     padding: 12px;
   }
 }
+.drawing-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+.drawing-layer.drawing-active {
+  pointer-events: all;
+  cursor: crosshair;
+  touch-action: none;
+}
+.drawing-hit {
+  pointer-events: visiblePainted;
+  cursor: move;
+  touch-action: none;
+}
+.drawing-active .drawing-hit {
+  pointer-events: none;
+}
+circle.drawing-hit {
+  cursor: grab;
+  stroke-width: 3;
+}
+.ohlc,
+.zoom {
+  z-index: 2;
+}
+.draw-rail,
+.draw-history,
+.draw-selection {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  border: 1px solid #303d4b;
+  background: #131b25f7;
+  border-radius: 9px;
+  box-shadow: 0 4px 14px #0003;
+  padding: 3px;
+}
+.draw-rail {
+  flex-direction: column;
+  left: 10px;
+  top: 45px;
+  max-height: calc(100% - 100px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #394c60 transparent;
+}
+.draw-rail > button:first-child {
+  position: sticky;
+  top: 0;
+  background: #192532;
+  z-index: 1;
+}
+.draw-rail button,
+.draw-history button,
+.draw-selection button {
+  min-width: 32px;
+  min-height: 32px;
+}
+.draw-rail .draw-fold {
+  min-height: 18px;
+  height: 18px;
+  font-size: 14px;
+  color: #94a9c1;
+  border-top: 1px solid #303d4b;
+}
+.draw-history {
+  left: 57px;
+  top: 45px;
+}
+.draw-selection {
+  bottom: 89px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.draw-selection span {
+  padding-left: 8px;
+}
+.storage-warning {
+  position: absolute;
+  left: 58px;
+  top: 90px;
+  z-index: 2;
+  color: #ffcd66;
+  background: #151c25;
+}
+.drawing-dialog {
+  padding: 18px;
+  max-height: 85dvh;
+  overflow: auto;
+  max-width: 400px;
+}
+.draw-heading,
+.draw-item,
+.drawing-dialog label,
+.draw-favorites {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.draw-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.draw-item,
+.drawing-dialog label {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.draw-item button:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+.draw-item i {
+  border-radius: 100%;
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+.drawing-dialog p,
+.drawing-dialog h3 {
+  margin: 16px 0;
+  color: var(--dim);
+}
+.drawing-dialog input,
+.drawing-dialog select {
+  background: var(--bg);
+  border: 1px solid #344154;
+  border-radius: 6px;
+  padding: 6px;
+  min-width: 0;
+  accent-color: var(--mint);
+}
+.drawing-dialog input[type='color'] {
+  padding: 0;
+  height: 32px;
+}
+.drawing-dialog button[type='submit'] {
+  background: var(--mint);
+  color: #0c2019;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  font-weight: 600;
+}
+.draw-favorites {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.draw-favorites button {
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  .draw-rail {
+    left: 4px;
+    top: 50px;
+    max-height: calc(100% - 98px);
+  }
+  .draw-rail button,
+  .draw-history button,
+  .draw-selection button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .draw-history {
+    left: 52px;
+    top: 50px;
+  }
+}
+@media (max-height: 500px) {
+  .draw-rail {
+    flex-direction: row;
+    max-height: unset;
+    max-width: calc(100% - 90px);
+    left: 2px;
+    top: 25px;
+    overflow-x: auto;
+  }
+  .draw-group {
+    display: flex;
+    align-items: center;
+  }
+  .draw-history {
+    top: auto;
+    bottom: 2px;
+    left: 3px;
+  }
+}
+@media (pointer: coarse) {
+  circle.drawing-hit {
+    r: 9px;
+  }
+  path.drawing-hit {
+    stroke-width: 22px;
+  }
+}
