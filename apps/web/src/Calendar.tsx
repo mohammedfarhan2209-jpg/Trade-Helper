@@ -38,7 +38,13 @@ const times = Object.fromEntries(
     new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone }),
   ]),
 )
-export function Calendar() {
+export function Calendar({
+  timezone,
+  setZone,
+}: {
+  timezone: keyof typeof zones
+  setZone: (value: string) => void
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, show] = useState(false)
   const [now, tick] = useState(Date.now)
@@ -47,7 +53,6 @@ export function Calendar() {
   const [country, setCountry] = useState('All')
   const [currency, setCurrency] = useState('All')
   const [impact, setImpact] = useState('All')
-  const [timezone, setZone] = useState('IST')
   const zone = zones[timezone as keyof typeof zones]
   useEffect(() => {
     const timer = setInterval(() => tick(Date.now()), 1000)

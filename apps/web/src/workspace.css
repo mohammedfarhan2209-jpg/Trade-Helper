@@ -1,0 +1,273 @@
+:root {
+  --surface: #10151e;
+  --field: #1b2330;
+  --sub: #a4b3c7;
+  --text: #eef3fa;
+  --chosen: #16332f;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --surface: white;
+  --field: #edf2f7;
+  --sub: #52627a;
+  --text: #162032;
+  --chosen: #def5ed;
+  --mint: #006550;
+  --edge: #d5dfea;
+}
+html[data-theme='light'] body {
+  color-scheme: light;
+  background: #f4f7fa;
+  color: #162032;
+  --mint: #006550;
+  --edge: #d5dfea;
+}
+[data-theme='light'] :is(aside, article, .calendar, .canvas p) {
+  background: white;
+  color: var(--text);
+}
+[data-theme='light'] :is(label, button:hover, .title button, .calendar select, .metals span) {
+  background: var(--field);
+  color: var(--text);
+  border-color: var(--edge);
+}
+[data-theme='light'] :is(span, p, small, footer, .source) {
+  color: var(--sub);
+}
+[data-theme='light'] :is(a, em, time, .calendar button, .eventTrigger svg) {
+  color: var(--mint);
+}
+[data-theme='light'] [aria-pressed='true'] {
+  background: var(--chosen);
+  color: var(--mint);
+}
+[data-theme='light'] .event.today {
+  background: #fff7ef;
+}
+[data-theme='light'] :is(.delay, .Medium, .High, .metals .XAU) {
+  color: #984210;
+}
+.actions,
+.chartActions,
+.tabs,
+.sheetTitle,
+.watchRow,
+.watchFilters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.actions button {
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  padding: 9px;
+}
+.actions {
+  margin-left: 10px;
+  border-left: 1px solid var(--edge);
+  padding-left: 12px;
+}
+.phoneOnly {
+  display: none;
+}
+.starred {
+  color: #e7b34c;
+}
+.sheet {
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  width: min(640px, 96vw);
+  height: min(740px, 94dvh);
+}
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+.sheet::backdrop {
+  background: #030609b5;
+}
+.sheetTitle {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.sheetTitle h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.sheetContent {
+  padding: 18px;
+  overflow: auto;
+}
+.sheetContent p {
+  line-height: 1.55;
+  margin: 10px 0;
+}
+.tabs {
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.tabs button {
+  font-size: 13px;
+  padding: 8px;
+}
+.sheet select,
+.watchFilters input {
+  border: 1px solid var(--edge);
+  color: var(--text);
+  font: inherit;
+  background: var(--field);
+  border-radius: 6px;
+  padding: 10px;
+  min-width: 0;
+}
+.watchFilters input {
+  flex: 1;
+}
+.settings label {
+  justify-content: space-between;
+  padding: 10px 0;
+  color: inherit;
+  background: transparent;
+  border-bottom: 1px solid var(--edge);
+}
+.watchRow {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.watchRow > strong,
+.openSaved {
+  flex: 1;
+  min-width: 0;
+}
+.openSaved {
+  color: var(--mint);
+  text-align: left;
+}
+.watchRow button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.addMarket {
+  width: 100%;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--edge);
+}
+.external {
+  height: clamp(310px, 54dvh, 540px);
+  margin: 12px 0;
+}
+.story {
+  display: grid;
+  gap: 6px;
+  border-bottom: 1px solid var(--edge);
+  padding: 15px 0;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--text);
+}
+.story:hover {
+  text-decoration: underline;
+}
+.story small {
+  font-size: 12px;
+}
+.sheetContent > a:not(.story) {
+  font-size: 12px;
+}
+@media (max-width: 960px) {
+  .actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 4px 0 max(4px, env(safe-area-inset-bottom));
+    background: var(--surface);
+    border: 0;
+    border-top: 1px solid var(--edge);
+    z-index: 5;
+    gap: 0;
+  }
+  .actions button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    padding: 6px 1px;
+  }
+  .actions button:nth-child(4) {
+    order: 1;
+  }
+  main {
+    margin-bottom: calc(70px + env(safe-area-inset-bottom));
+    height: calc(100dvh - 150px);
+  }
+}
+@media (max-width: 800px) {
+  main {
+    height: auto;
+  }
+  .sheetContent {
+    padding: 12px;
+  }
+  .tabs {
+    gap: 3px;
+  }
+  .tabs button {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  .watchRow button {
+    padding: 10px 7px;
+  }
+  .openSaved {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .title button {
+    padding: 9px;
+  }
+  header {
+    font-size: 15px;
+  }
+  .eventTrigger {
+    max-width: 57%;
+  }
+  .title h1 {
+    font-size: 17px;
+  }
+  .title h1 span {
+    font-size: 13px;
+  }
+}
+.sheetContent > .tabs {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  padding-block: 10px;
+  background: var(--surface);
+}
+.sheetContent {
+  padding-top: 12px;
+}
+[data-theme='light'] .settings label {
+  background: transparent;
+}
+[data-theme='light'] .title .starred {
+  color: #945e02;
+}
+[data-theme='light'] .sheet .story {
+  color: var(--text);
+}
+@media (max-width: 800px) {
+  .sheetContent > .tabs {
+    top: -12px;
+  }
+}
