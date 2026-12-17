@@ -29,7 +29,7 @@ it('serves partial results, only fetches fixed addresses and serves the next req
   const fetcher = vi.fn(async (url: string) =>
     url.includes('federalreserve')
       ? new Response(xml.replace('2026', '2020'))
-      : new Response(null, { status: 503 }),
+      : Response.redirect('https://evil.invalid/redirect', 302),
   )
   vi.stubGlobal('fetch', fetcher)
   try {
@@ -42,6 +42,7 @@ it('serves partial results, only fetches fixed addresses and serves the next req
     expect(await first.json()).toMatchObject({ missing: ['ECB', 'BLS'] })
     expect((await second.json()).stories).toHaveLength(1)
     expect(fetcher).toHaveBeenCalledTimes(3)
+    expect(fetcher).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ redirect: 'manual' }))
     expect(fetcher.mock.calls.every(([url]) => !url.includes('evil.invalid'))).toBe(true)
   } finally {
     vi.unstubAllGlobals()

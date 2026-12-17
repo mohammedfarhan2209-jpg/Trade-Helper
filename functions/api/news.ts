@@ -2,7 +2,8 @@ import { feeds, parseFeed, unique, type Source } from '../../packages/news'
 
 async function readFeed(source: Source) {
   const response = await fetch(feeds[source], {
-    redirect: 'error',
+    // Pages supports manual mode. Reject any 3xx below without following its Location.
+    redirect: 'manual',
     signal: AbortSignal.timeout(6500),
     headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
   })
