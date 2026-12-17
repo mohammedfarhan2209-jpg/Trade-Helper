@@ -34,7 +34,7 @@ header {
   font-weight: 700;
   border-bottom: 1px solid var(--edge);
 }
-header span {
+header > span {
   margin-left: auto;
   letter-spacing: 0;
   font-weight: 500;

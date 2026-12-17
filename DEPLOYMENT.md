@@ -21,3 +21,7 @@ GitHub confirmed that main requires the `verify` check from GitHub Actions (app 
 ## Public market dashboard · v0.2.0 candidate
 
 Existing Cloudflare Pages settings stay unchanged. On Pages with CF_PAGES=1, build:demo selects the public entry in dist-demo for this revision. Local build:demo remains simulated. Verify with CF_PAGES=1 npm run build:demo and compare its output to npm run build:public. Keep b979815 as the rollback target. Revert via an approved PR or an approved Pages rollback.
+
+## v0.2.0 public deployment · 2026-12-16
+
+Cloudflare Pages published 18df898 as 78e952c1 at https://trade-helper.pages.dev/ after PR #1. The branch preview also deployed successfully. The previous simulated release at b979815 is the rollback target.

@@ -1,13 +1,28 @@
+import { News } from './News'
 import { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Search, RefreshCw, ArrowUpRight, Check } from 'lucide-react'
+import {
+  Search,
+  RefreshCw,
+  ArrowUpRight,
+  Check,
+  Star,
+  Settings2,
+  Newspaper,
+  X,
+  ChartCandlestick,
+  CalendarDays,
+} from 'lucide-react'
 import { watchMarkets, type Price } from '../../../packages/market-data/quotes'
 import { listings, publicMetals } from './publicMarkets'
+import { initialSettings, intervals, prefKey, type Preferences } from './preferences'
+import { Settings } from './Settings'
+import { Watchlist } from './Watchlist'
 import './public.css'
+import { Calendar } from './Calendar'
+import './workspace.css'
 
-function Metals() {
-  const [quotes, setQuotes] = useState(new Map<string, Price>())
-  useEffect(() => watchMarkets(setQuotes), [])
+function Metals({ quotes }: { quotes: Map<string, Price> }) {
   return (
     <section aria-label="Spot metals" className="metals">
       {publicMetals.map(({ name, base }) => {
@@ -43,7 +58,7 @@ function Metals() {
     </section>
   )
 }
-function Chart({ symbol }: { symbol: string }) {
+function Chart({ symbol, theme, interval }: { symbol: string; theme: string; interval: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [error, setError] = useState(false)
   useEffect(() => {
@@ -58,16 +73,16 @@ function Chart({ symbol }: { symbol: string }) {
     script.textContent = JSON.stringify({
       autosize: true,
       symbol,
-      interval: '60',
+      interval,
       timezone: 'Etc/UTC',
-      theme: 'dark',
+      theme,
       style: '1',
       locale: 'en',
       allow_symbol_change: false,
       hide_side_toolbar: true,
       save_image: false,
       calendar: false,
-      backgroundColor: '#10151e',
+      backgroundColor: theme === 'dark' ? '#10151e' : '#ffffff',
     })
     script.onerror = () => setError(true)
     container.append(widget, script)
@@ -79,7 +94,7 @@ function Chart({ symbol }: { symbol: string }) {
       clearTimeout(timer)
       container.remove()
     }
-  }, [symbol])
+  }, [symbol, theme, interval])
   return (
     <div className="canvas">
       <div ref={ref} className="host" />
@@ -88,8 +103,38 @@ function Chart({ symbol }: { symbol: string }) {
   )
 }
 function App() {
-  const [active, select] = useState(listings[0]!)
-  const [category, setCategory] = useState('Crypto')
+  const [prefs, setPrefs] = useState(initialSettings)
+  const [temporary, warn] = useState(false)
+  const update = (patch: Partial<Preferences>) => setPrefs((old) => ({ ...old, ...patch }))
+  useEffect(() => {
+    document.documentElement.dataset.theme = prefs.theme
+    try {
+      localStorage.setItem(prefKey, JSON.stringify(prefs))
+      warn(false)
+    } catch {
+      warn(true)
+    }
+  }, [prefs])
+  const active = listings.find((m) => m.symbol === prefs.active)!
+  const select = (m: typeof active) => update({ active: m.symbol })
+  const [category, setCategory] = useState(active.category)
+  const [quotes, setQuotes] = useState(new Map<string, Price>())
+  useEffect(() => watchMarkets(setQuotes), [])
+  const panel = useRef<HTMLDialogElement>(null)
+  const [section, setSection] = useState('')
+  const saved = prefs.saved.includes(active.symbol)
+  const chartRef = useRef<HTMLElement>(null)
+  function focusChart() {
+    if (window.innerWidth <= 800) chartRef.current?.scrollIntoView({ block: 'start' })
+  }
+  function openChart(id: string) {
+    const item = listings.find((m) => m.symbol === id)!
+    select(item)
+    setCategory(item.category)
+    search('')
+    panel.current?.close()
+    focusChart()
+  }
   const [query, search] = useState('')
   const [revision, retry] = useState(0)
   const visible = listings.filter((m) =>
@@ -102,11 +147,59 @@ function App() {
     <>
       <header>
         <img width="32" src="/logo.svg" alt="" />
-        Trade Helper<span>Market dashboard</span>
+        Trade Helper
+        <Calendar
+          timezone={prefs.zone}
+          setZone={(value) => update({ zone: value as Preferences['zone'] })}
+        />
+        <div className="actions">
+          <button className="phoneOnly" onClick={focusChart}>
+            <ChartCandlestick size={18} />
+            Charts
+          </button>
+          {(['Watchlist', 'News', 'Settings'] as const).map((name) => {
+            const Icon = { Watchlist: Star, News: Newspaper, Settings: Settings2 }[name]
+            return (
+              <button
+                key={name}
+                onClick={() => {
+                  setSection(name)
+                  panel.current?.showModal()
+                }}
+              >
+                <Icon size={18} />
+                {name}
+              </button>
+            )
+          })}
+          <button
+            className="phoneOnly"
+            onClick={() => document.querySelector<HTMLButtonElement>('.eventTrigger')?.click()}
+          >
+            <CalendarDays size={18} />
+            Calendar
+          </button>
+        </div>
       </header>
+      <dialog className="sheet" ref={panel} aria-labelledby="panel-title" onClose={() => setSection('')}>
+        <div className="sheetTitle">
+          <h2 id="panel-title">{section}</h2>
+          <button aria-label="Close panel" onClick={() => panel.current?.close()}>
+            <X />
+          </button>
+        </div>
+        {temporary && <p role="status">Storage is unavailable. Changes last only in this tab.</p>}
+        <div className="sheetContent" key={section}>
+          {section === 'News' && <News prefs={prefs} />}
+          {section === 'Watchlist' && (
+            <Watchlist prefs={prefs} update={update} open={openChart} quotes={quotes} />
+          )}
+          {section === 'Settings' && <Settings prefs={prefs} update={update} />}
+        </div>
+      </dialog>
       <main>
         <aside>
-          <Metals />
+          <Metals quotes={quotes} />
           <div className="controls">
             <label>
               <Search size={17} />
@@ -145,7 +238,7 @@ function App() {
             {!visible.length && <p>No matching charts</p>}
           </div>
         </aside>
-        <article>
+        <article ref={chartRef}>
           <section className="title">
             <div>
               <h1>
@@ -158,11 +251,32 @@ function App() {
                 </em>
               </p>
             </div>
-            <button onClick={() => retry((n) => n + 1)} aria-label="Reload chart" title="Reload chart">
-              <RefreshCw size={17} />
-            </button>
+            <div className="chartActions">
+              <button
+                className={saved ? 'starred' : ''}
+                aria-label={saved ? 'Remove from watchlist' : 'Add to watchlist'}
+                aria-pressed={saved}
+                onClick={() =>
+                  update({
+                    saved: saved
+                      ? prefs.saved.filter((id) => id !== active.symbol)
+                      : [...prefs.saved, active.symbol],
+                  })
+                }
+              >
+                <Star size={17} fill={saved ? 'currentColor' : 'none'} />
+              </button>
+              <button onClick={() => retry((n) => n + 1)} aria-label="Reload chart" title="Reload chart">
+                <RefreshCw size={17} />
+              </button>
+            </div>
           </section>
-          <Chart key={active.symbol + revision} symbol={active.symbol} />
+          <Chart
+            theme={prefs.theme}
+            interval={intervals[prefs.interval]}
+            key={[active.symbol, revision, prefs.theme, prefs.interval].join()}
+            symbol={active.symbol}
+          />
           <footer>
             <a
               href={'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(active.symbol)}

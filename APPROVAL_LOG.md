@@ -49,3 +49,15 @@ Owner approved pushing the three tested Phase 5 commits to feat/basic-drawings f
 ## Public market dashboard · v0.2.0 candidate
 
 Owner requested a separate public dashboard and retention of the private fallback. Approved the official free TradingView chart widget under its widget terms, 30 crypto instruments and a separate delayed list of ten US stocks. Gold API quote approval remains in place. No trading permissions, credentials or paid plans.
+
+## v0.2.0 public deployment · 2026-12-16
+
+Owner authorized the push of e1bdcf5, PR, checked merge and automatic publication. PR #1 merged as 18df898 after both verify jobs and Pages preview succeeded.
+
+## Phase 7 · 2026-12-16
+
+Owner confirmed the production dashboard works and requested continued development. Approved official public sources from BLS, BEA, Census, Federal Reserve, ECB, Bank of England and Bank of Japan within permitted reuse. Separate approval is required for pushing and publishing this update.
+
+## Phase 8
+
+Owner authorized development and use of permitted free news sources, one cached Cloudflare Pages Function and official TradingView news and watchlist widgets. The implementation omits Bank of England RSS pending permission review. Branch publication and production changes require separate authorization.
